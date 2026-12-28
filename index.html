@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta name="theme-color" content="#0b4a34">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>የየካ ክ/ከተማ ፅዳት አስተዳደር ጽ/ቤት - የብቃት ምዘና ፖርታል | Yeka Sub-City Cleansing Competency Portal</title>
+<style>
+  :root {
+    --primary: #0a192f;
+    --secondary: #112240;
+    --accent: #e91e63;
+    --accent-hover: #c2185b;
+    --green: #10b981;
+    --gold: #f59e0b;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #cbd5e1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', 'Nyala', 'Abyssinica SIL', sans-serif; }
+  body { background: var(--bg); color: var(--text); line-height: 1.7; min-height: 100vh; display: flex; flex-direction: column; }
+
+  /* Top Header */
+  header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: #fff;
+    padding: 14px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 4px solid var(--accent);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .logo-svg { width: 48px; height: 48px; flex-shrink: 0; }
+  .brand-title h1 { font-size: 1.05rem; font-weight: 700; color: #fff; }
+  .brand-title p { font-size: 0.78rem; color: #94a3b8; }
+
+  .header-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .btn {
+    padding: 8px 14px; border: none; border-radius: 8px; cursor: pointer;
+    font-weight: 600; font-size: 0.85rem; transition: 0.2s; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn-lang { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.25); }
+  .btn-lang:hover { background: var(--accent); border-color: var(--accent); }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: var(--accent-hover); }
+  .btn-green { background: var(--green); color: #fff; }
+  .btn-green:hover { background: #059669; }
+  .btn-outline { background: transparent; border: 1.5px solid var(--primary); color: var(--primary); }
+  .btn-outline:hover { background: var(--primary); color: #fff; }
+  .btn-dev { background: rgba(245,158,11,0.18); color: #fde68a; border: 1px solid rgba(245,158,11,0.5); }
+  .btn-dev:hover { background: var(--gold); color: #0a192f; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* Developer Control Modal */
+  .dev-modal-backdrop {
+    position: fixed; inset: 0; background: rgba(10,25,47,0.72); z-index: 2000;
+    display: flex; align-items: center; justify-content: center; padding: 16px;
+  }
+  .dev-modal {
+    background: #fff; color: var(--text); border-radius: 16px; max-width: 440px; width: 100%;
+    padding: 24px; border-top: 5px solid var(--gold); box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+  }
+  .dev-status-pill {
+    display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px;
+    border-radius: 999px; font-size: 0.82rem; font-weight: 700; margin: 10px 0 14px;
+  }
+  .dev-status-pill.on { background: #dcfce7; color: #166534; }
+  .dev-status-pill.off { background: #fee2e2; color: #991b1b; }
+
+  /* Maintenance Screen */
+  .maintenance-card {
+    background: var(--card); border-radius: 18px; padding: 38px 28px; max-width: 580px; margin: 40px auto;
+    text-align: center; box-shadow: 0 14px 35px rgba(10,25,47,0.12); border-top: 6px solid var(--accent);
+  }
+
+  /* Container */
+  .container { max-width: 1100px; width: 95%; margin: 22px auto; flex: 1; }
+
+  /* Login & Candidate Setup Card */
+  .auth-card {
+    background: var(--card); border-radius: 16px; padding: 30px; max-width: 540px; margin: 30px auto;
+    box-shadow: 0 10px 25px rgba(10,25,47,0.1); border-top: 5px solid var(--accent); text-align: center;
+  }
+  .google-btn {
+    width: 100%; padding: 12px; background: #fff; border: 1.5px solid #dadce0; border-radius: 8px;
+    font-size: 0.95rem; font-weight: 600; color: #3c4043; cursor: pointer; display: flex;
+    align-items: center; justify-content: center; gap: 10px; margin: 16px 0; transition: 0.2s;
+  }
+  .google-btn:hover { background: #f8fafc; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+  .form-group { text-align: left; margin-bottom: 14px; }
+  .form-group label { display: block; font-weight: 600; font-size: 0.88rem; margin-bottom: 5px; color: var(--primary); }
+  .form-group input, .form-group select {
+    width: 100%; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 8px; font-size: 0.95rem;
+  }
+  .form-group input:focus { outline: none; border-color: var(--accent); }
+
+  /* Navigation Tabs */
+  .nav-bar {
+    display: flex; gap: 8px; flex-wrap: wrap; background: var(--card); padding: 10px;
+    border-radius: 12px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .tab-btn {
+    padding: 9px 15px; border-radius: 8px; border: none; background: #e2e8f0;
+    color: var(--text); font-weight: 600; cursor: pointer; font-size: 0.86rem;
+  }
+  .tab-btn.active { background: var(--primary); color: #fff; border-bottom: 3px solid var(--accent); }
+  .tab-btn.completed { background: #dcfce7; color: #166534; }
+  .tab-btn.locked { opacity: 0.6; }
+
+  /* Progress Banner */
+  .progress-box {
+    background: var(--card); padding: 14px 18px; border-radius: 12px; margin-bottom: 18px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    border-left: 5px solid var(--green); box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .progress-bar-wrap { width: 100%; background: #e2e8f0; height: 10px; border-radius: 99px; overflow: hidden; margin-top: 6px; }
+  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--green)); width: 0%; transition: 0.4s; }
+
+  /* Module Study Area */
+  .study-layout { display: grid; grid-template-columns: 260px 1fr; gap: 18px; }
+  @media (max-width: 820px) { .study-layout { grid-template-columns: 1fr; } }
+  .sidebar { background: var(--card); border-radius: 12px; padding: 14px; height: fit-content; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+  .lesson-item {
+    padding: 10px 12px; border-radius: 8px; margin-bottom: 6px; cursor: pointer; font-size: 0.85rem;
+    border: 1px solid transparent; display: flex; justify-content: space-between; align-items: center;
+  }
+  .lesson-item:hover { background: #f8fafc; }
+  .lesson-item.active { background: #fdf2f8; border-color: var(--accent); color: var(--accent); font-weight: 700; }
+  .lesson-item.done { color: var(--green); }
+
+  .reader-card {
+    background: var(--card); border-radius: 12px; padding: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  }
+  .visual-banner {
+    background: linear-gradient(135deg, #0a192f, #1e3a8a); color: #fff; border-radius: 12px;
+    padding: 18px; margin-bottom: 18px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .visual-icon {
+    width: 64px; height: 64px; background: rgba(233,30,99,0.2); border: 2px solid var(--accent);
+    border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 2rem; flex-shrink: 0;
+  }
+  .video-sim {
+    background: #0f172a; color: #e2e8f0; border-radius: 10px; padding: 14px; margin: 16px 0;
+    border: 1px solid #334155;
+  }
+  .video-sim-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; color: var(--gold); font-weight: 700; font-size: 0.88rem; }
+  .doc-content { font-size: 0.98rem; color: #1e293b; white-space: pre-line; background: #f8fafc; padding: 18px; border-radius: 10px; border: 1px solid #e2e8f0; }
+  .doc-content h3 { color: var(--primary); margin: 14px 0 6px; border-bottom: 2px solid var(--accent); display: inline-block; }
+
+  /* Chapter Gatekeeper Quiz */
+  .gate-quiz {
+    margin-top: 24px; background: #fffbeb; border: 2px solid var(--gold); border-radius: 12px; padding: 20px;
+  }
+  .gate-quiz h4 { color: #92400e; margin-bottom: 12px; font-size: 1.05rem; }
+  .q-block { background: #fff; padding: 14px; border-radius: 8px; margin-bottom: 12px; border: 1px solid #fde68a; }
+  .q-opt { display: block; margin: 6px 0; cursor: pointer; font-size: 0.92rem; }
+
+  /* Final Exam Section */
+  .exam-header {
+    background: var(--primary); color: #fff; padding: 18px; border-radius: 12px; margin-bottom: 18px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+  }
+  .exam-card { background: var(--card); padding: 18px; border-radius: 12px; margin-bottom: 14px; border-left: 4px solid var(--primary); box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+  .exam-card.hard-badge::before {
+    content: "★ ከባድ / ትንተናዊ ጥያቄ | Analytical";
+    display: inline-block; background: #fce7f3; color: var(--accent); font-size: 0.72rem;
+    font-weight: 700; padding: 2px 8px; border-radius: 4px; margin-bottom: 6px;
+  }
+  .short-input { width: 100%; padding: 10px; border: 1.5px solid var(--border); border-radius: 8px; margin-top: 8px; }
+  .short-input:disabled { background: #f1f5f9; color: #0f172a; border-color: #10b981; font-weight: 600; cursor: not-allowed; }
+
+  /* Instant Lock, Feedback & Explanation Styles */
+  .lock-opt {
+    display: flex; align-items: center; gap: 8px;
+    padding: 9px 12px; margin: 6px 0; border-radius: 8px;
+    border: 1.5px solid var(--border); background: #fff; cursor: pointer;
+    font-size: 0.92rem; transition: 0.15s;
+  }
+  .lock-opt:hover { border-color: var(--primary); background: #f8fafc; }
+  .lock-opt.locked { pointer-events: none; cursor: not-allowed; opacity: 0.96; }
+  .lock-opt.correct { background: #dcfce7 !important; border-color: #16a34a !important; color: #14532d !important; font-weight: 700; }
+  .lock-opt.wrong { background: #fee2e2 !important; border-color: #dc2626 !important; color: #7f1d1d !important; font-weight: 700; }
+  .instant-feedback { margin-top: 8px; font-size: 0.88rem; font-weight: 700; }
+  .explanation-box {
+    margin-top: 8px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #eff6ff;
+    border-left: 4px solid #2563eb;
+    color: #1e3a8a;
+    font-size: 0.86rem;
+    line-height: 1.55;
+  }
+
+  /* Certificate Styling */
+  .cert-wrapper { overflow-x: auto; padding: 10px 0; }
+  .certificate {
+    width: 920px; min-height: 640px; margin: 0 auto; background: #ffffff;
+    border: 14px solid var(--primary); outline: 4px solid var(--gold); outline-offset: -22px;
+    padding: 42px 54px; position: relative; text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    background-image: radial-gradient(circle at center, rgba(16,185,129,0.04) 0%, rgba(10,25,47,0.03) 100%);
+  }
+  .cert-watermark {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-22deg);
+    font-size: 4.5rem; font-weight: 900; color: rgba(16,185,129,0.06); pointer-events: none; white-space: nowrap;
+  }
+  .cert-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .cert-org { font-size: 1.15rem; font-weight: 800; color: var(--primary); line-height: 1.4; }
+  .cert-title { font-size: 2rem; font-weight: 900; color: var(--accent); margin: 12px 0 6px; letter-spacing: 1px; }
+  .cert-sub { font-size: 1rem; color: var(--muted); margin-bottom: 18px; }
+  .cert-name {
+    font-size: 2.1rem; font-weight: 800; color: var(--primary); border-bottom: 3px solid var(--gold);
+    display: inline-block; padding: 4px 36px; margin: 10px 0 16px;
+  }
+  .cert-body { font-size: 1.02rem; color: #1e293b; max-width: 740px; margin: 0 auto 24px; line-height: 1.8; }
+  .cert-score-pill {
+    display: inline-block; background: #ecfdf5; border: 1.5px solid var(--green); color: #065f46;
+    padding: 6px 18px; border-radius: 99px; font-weight: 700; margin-bottom: 24px;
+  }
+  .cert-signs {
+    display: flex; justify-content: space-between; align-items: flex-end; margin-top: 28px; padding: 0 20px;
+  }
+  .sign-box { text-align: center; width: 260px; }
+  .sign-script { font-family: 'Brush Script MT', cursive; font-size: 1.65rem; color: #0f172a; margin-bottom: -4px; }
+  .sign-line { border-top: 2px solid var(--primary); padding-top: 6px; font-weight: 700; font-size: 0.95rem; color: var(--primary); }
+  .sign-role { font-size: 0.8rem; color: var(--muted); }
+  .seal-box {
+    width: 105px; height: 105px; border-radius: 50%; border: 3px double var(--green);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: var(--green); font-weight: 800; font-size: 0.72rem; transform: rotate(-8deg);
+  }
+  .cert-meta { margin-top: 22px; font-size: 0.76rem; color: var(--muted); display: flex; justify-content: space-between; }
+
+  /* Saved Certificates Table */
+  table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 10px; overflow: hidden; }
+  th, td { padding: 12px; border-bottom: 1px solid var(--border); text-align: left; font-size: 0.88rem; }
+  th { background: var(--primary); color: #fff; }
+
+  /* Footer */
+  footer {
+    background: var(--primary); color: #cbd5e1; text-align: center; padding: 16px;
+    margin-top: 40px; border-top: 3px solid var(--accent); font-size: 0.86rem;
+  }
+  footer strong { color: #fff; }
+  .hidden { display: none !important; }
+
+  @media print {
+    header, .nav-bar, .progress-box, .no-print, footer, .dev-modal-backdrop { display: none !important; }
+    body { background: #fff; }
+    .certificate { box-shadow: none; margin: 0; width: 100%; }
+  }
+</style>
+<style id="app-style">
+/* App-style theme: delete this block to restore the old look */
+:root{--primary:#0b4a34;--secondary:#0f6446;--accent:#0f7a52;--accent-hover:#0a5c3e;--green:#15935f;--gold:#e8b923;--bg:#eef3f0;--card:#fff;--text:#16241d;--muted:#5d6f65;--border:#d5e0da}
+html{-webkit-tap-highlight-color:transparent;scroll-behavior:smooth}
+body{-webkit-font-smoothing:antialiased}
+header{background:var(--primary);border-bottom:3px solid var(--gold);box-shadow:none;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;border-radius:0 0 20px 20px;gap:8px}
+.brand-title p{color:#c4ddd0}
+.container{width:100%;padding:0 12px;margin:14px auto}
+.btn,.google-btn,.tab-btn{border-radius:14px;min-height:44px;transition:transform .12s,background .2s}
+header .btn{min-height:36px;border-radius:999px}
+.btn:active,.tab-btn:active,.google-btn:active,.lock-opt:active{transform:scale(.97)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.auth-card,.maintenance-card,.reader-card,.sidebar,.progress-box,.dev-modal{border-radius:20px;border:1px solid var(--border);box-shadow:0 2px 6px rgba(11,74,52,.06)}
+.auth-card,.maintenance-card{border-top:6px solid var(--gold)}
+.form-group input,.form-group select,textarea{min-height:48px;border-radius:14px;font-size:16px;background:#f7faf8;color:var(--text)}
+.progress-box{border:0;background:var(--primary);color:#fff}
+.progress-box #prog-subtitle{color:#c4ddd0!important}
+.progress-bar-wrap{background:rgba(255,255,255,.2)}
+.progress-bar-fill{background:var(--gold)}
+#lms-app>.nav-bar{background:#e0e9e4;padding:5px;border-radius:18px;box-shadow:none;flex-wrap:nowrap}
+#lms-app>.nav-bar .tab-btn{flex:1;background:transparent}
+#lms-app>.nav-bar .tab-btn.active{background:var(--card);color:var(--primary);border:0;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.lesson-item{min-height:48px;border-radius:14px;border-color:var(--border)}
+.lesson-item.active{background:#e3f4ec;border-color:var(--accent);color:var(--primary)}
+.visual-banner{background:var(--secondary);border-radius:18px}
+.visual-icon{background:rgba(255,255,255,.12);border-color:var(--gold)}
+.lock-opt{min-height:48px;border-radius:14px!important}
+.reader-card table{display:block;overflow-x:auto}
+@media(max-width:820px){
+ .reader-card{padding:16px}
+ #view-study .sidebar{padding:12px;min-width:0}
+ #view-study>*{min-width:0}
+ #chapter-list{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory}
+ #chapter-list .lesson-item{flex:0 0 72%;margin:0;scroll-snap-align:start}
+ /* bottom tab bar */
+ #lms-app:not(.hidden)>.nav-bar{position:fixed;left:0;right:0;bottom:0;z-index:999;margin:0;border-radius:20px 20px 0 0;background:var(--card);border-top:1px solid var(--border);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+ #lms-app>.nav-bar .tab-btn{font-size:.72rem;line-height:1.35;padding:6px 4px;min-height:58px;min-width:0}
+ #lms-app>.nav-bar .tab-btn.active{background:#dff1e8;box-shadow:none}
+ body:has(#lms-app:not(.hidden)){padding-bottom:90px}
+ header{position:static}
+}
+@media print{#lms-app>.nav-bar{display:none!important}body{padding:0!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <svg class="logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="50" cy="50" r="47" fill="#0a192f" stroke="#10b981" stroke-width="4"/>
+      <circle cx="50" cy="50" r="39" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4 2"/>
+      <path d="M50 18 C36 34, 30 48, 50 74 C70 48, 64 34, 50 18 Z" fill="#10b981"/>
+      <path d="M50 26 L50 72 M50 42 L39 34 M50 52 L61 43" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="50" cy="82" r="4" fill="#e91e63"/>
+    </svg>
+    <div class="brand-title">
+      <h1 id="hdr-title">የየካ ክ/ከተማ ፅዳት አስተዳደር ጽ/ቤት</h1>
+      <p id="hdr-sub">የፐብሊክ ሰርቪስ ብቃት ምዘና እና የስልጠና ፖርታል | Yeka Cleansing Competency LMS</p>
+    </div>
+  </div>
+  <div class="header-controls">
+    <span id="active-user-badge" style="font-size:0.82rem; background:rgba(16,185,129,0.2); padding:5px 10px; border-radius:6px; display:none;"></span>
+    <button class="btn btn-lang" onclick="toggleLanguage()" id="lang-btn">🌐 English / አማርኛ</button>
+    <button class="btn btn-primary hidden" id="switch-candidate-btn" onclick="openCandidateSwitcher()">👤 ተፈታኝ ቀይር</button>
+    <button class="btn btn-dev" onclick="openDevModal()" id="dev-gate-btn">🔑 Dev Gate</button>
+  </div>
+</header>
+
+<!-- DEVELOPER ON/OFF MODAL -->
+<div id="dev-modal-backdrop" class="dev-modal-backdrop hidden">
+  <div class="dev-modal">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h3 style="color:var(--primary);">🛠️ የአበልፃጊ መቆጣጠሪያ (Developer Gate)</h3>
+      <button class="btn btn-outline" style="padding:4px 10px;" onclick="closeDevModal()">✕</button>
+    </div>
+    <div id="dev-status-badge" class="dev-status-pill on">● አፑ ክፍት ነው (ON)</div>
+    <div class="form-group">
+      <label>የአበልፃጊ PIN ኮድ (Default: ALEX2026)</label>
+      <input type="password" id="dev-pin-input" placeholder="PIN">
+    </div>
+    <div class="form-group">
+      <label>የመዝጊያ መልእክት (OFF ሲሆን የሚታይ)</label>
+      <input type="text" id="dev-msg-input" placeholder="አፑ በአበልፃጊው ለጊዜው ተዘግቷል።">
+    </div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
+      <button class="btn btn-green" style="flex:1; justify-content:center;" onclick="setAppPower(true)">🟢 አፑን ክፈት (ON)</button>
+      <button class="btn btn-primary" style="flex:1; justify-content:center;" onclick="setAppPower(false)">🔴 አፑን ዝጋ (OFF)</button>
+    </div>
+    <p id="dev-modal-feedback" style="margin-top:10px; font-size:0.84rem; font-weight:700;"></p>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- APP OFF / MAINTENANCE SCREEN -->
+  <div id="maintenance-screen" class="maintenance-card hidden">
+    <div style="font-size:3rem; margin-bottom:10px;">🔒</div>
+    <h2 style="color:var(--primary); margin-bottom:8px;">አፑ በአበልፃጊው ተዘግቷል (App is OFF)</h2>
+    <p id="maintenance-msg-display" style="color:var(--muted); margin-bottom:18px;">አፑ በአበልፃጊው ለጊዜው ተዘግቷል።</p>
+    <button class="btn btn-outline" onclick="openDevModal()">🔑 የአበልፃጊ መግቢያ (Turn ON)</button>
+  </div>
+
+  <!-- STEP 1: GOOGLE SIGN-IN & CANDIDATE NAME ENTRY -->
+  <div id="auth-section" class="auth-card">
+    <img src="data:image/jpeg;base64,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" alt="Cleansing Management Agency" style="display:block;width:min(100%,300px);aspect-ratio:1;margin:0 auto 14px;border-radius:50%">
+    <h2 id="auth-heading" style="color:var(--primary); margin-bottom:6px;">በጎግል አካውንት ይግቡ / Google Sign-In</h2>
+    <p id="auth-desc" style="color:var(--muted); font-size:0.9rem; margin-bottom:14px;">
+      በአንድ የጎግል አካውንት በመግባት የእያንዳንዱን ተፈታኝ ሙሉ ስም እየቀያየሩ ብዙ ሰራተኞችን ማስፈተንና ሰርተፍኬት ማውጣት ይችላሉ።
+    </p>
+
+    <div id="google-signin-step">
+      <div class="form-group">
+        <label id="lbl-gmail">የጎግል ኢሜይል አድራሻ (Google Account Email)</label>
+        <input type="email" id="google-email-input" placeholder="example@gmail.com" required>
+      </div>
+      <button class="google-btn" onclick="signInWithGoogle()">
+        <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+        <span id="txt-google-btn">Sign in with Google / በጎግል ይግቡ</span>
+      </button>
+    </div>
+
+    <div id="candidate-name-step" class="hidden" style="margin-top:16px; border-top:1px solid var(--border); padding-top:16px;">
+      <div style="background:#ecfdf5; color:#065f46; padding:8px; border-radius:6px; font-size:0.84rem; margin-bottom:12px;">
+        ✅ Connected: <strong id="connected-email-display"></strong>
+      </div>
+      <div class="form-group">
+        <label id="lbl-cand-name">የተፈታኙ ሙሉ ስም (ሰርተፍኬቱ ላይ የሚጻፍ) / Candidate Full Name</label>
+        <input type="text" id="candidate-name-input" placeholder="ለምሳሌ፡ አቶ አለልኝ ጌታቸው / Alelign Getachew">
+      </div>
+      <div class="form-group">
+        <label id="lbl-cand-woreda">የስራ ክፍል / ወረዳ (Department / Woreda)</label>
+        <input type="text" id="candidate-woreda-input" placeholder="ለምሳሌ፡ የየካ ክ/ከተማ ፅዳት አስተዳደር ጽ/ቤት">
+      </div>
+      <button class="btn btn-green" style="width:100%; justify-content:center; padding:12px;" onclick="startCandidateSession()">
+        🚀 <span id="txt-start-session">ስልጠናውንና ፈተናውን ጀምር / Start Learning & Exam</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- MAIN LMS APP -->
+  <div id="lms-app" class="hidden">
+
+    <!-- Progress Tracker -->
+    <div class="progress-box">
+      <div>
+        <strong id="prog-title">የትምህርት ሂደት (Ethio-Coders Mastery Track)</strong>
+        <div style="font-size:0.84rem; color:var(--muted);" id="prog-subtitle">4ቱንም ምዕራፎች አንብበው የምዕራፍ ኪውዞችን ሲያልፉ ዋናው ፈተና ይከፈታል።</div>
+      </div>
+      <div style="min-width:220px; flex:1; max-width:340px;">
+        <div style="display:flex; justify-content:space-between; font-size:0.82rem; font-weight:700;">
+          <span id="prog-label">0 / 4 ምዕራፎች ተጠናቀዋል</span>
+          <span id="prog-pct">0%</span>
+        </div>
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" id="prog-fill"></div></div>
+      </div>
+    </div>
+
+    <!-- Top Navigation Tabs -->
+    <div class="nav-bar">
+      <button class="tab-btn active" id="tab-study" onclick="switchView('study')">📚 1. የንባብ ክፍል (4 ምዕራፎች)</button>
+      <button class="tab-btn locked" id="tab-exam" onclick="switchView('exam')">🔒 2. ዋና ፈተና (60 ጥያቄዎች)</button>
+      <button class="tab-btn" id="tab-certs" onclick="switchView('certs')">🏆 3. የተቀመጡ ሰርተፍኬቶች (<span id="saved-count">0</span>)</button>
+    </div>
+
+    <!-- VIEW 1: STUDY MODULES -->
+    <div id="view-study" class="study-layout">
+      <div class="sidebar">
+        <h3 style="font-size:0.95rem; color:var(--primary); margin-bottom:10px; border-bottom:2px solid var(--accent); padding-bottom:6px;" id="sb-title">
+          የስልጠና ምዕራፎች (Chapters)
+        </h3>
+        <div id="chapter-list"></div>
+      </div>
+
+      <div class="reader-card">
+        <div class="visual-banner">
+          <div class="visual-icon" id="mod-icon">📘</div>
+          <div>
+            <span style="background:var(--accent); padding:2px 8px; border-radius:4px; font-size:0.75rem; font-weight:700;" id="mod-badge">ምዕራፍ 1</span>
+            <h2 id="mod-title" style="font-size:1.25rem; margin-top:4px;">አገልግሎት አሰጣጥና የተገልጋይ አያያዝ</h2>
+            <p id="mod-meta" style="font-size:0.82rem; color:#cbd5e1;">የአዲስ አበባ ከተማ አስተዳደር የየካ ክፍለ ከተማ ፅዳት አስተዳደር ጽ/ቤት</p>
+          </div>
+        </div>
+
+        <div class="video-sim">
+          <div class="video-sim-header">
+            <span>🎬 የምዕራፉ የቪዲዮና ምስል ማጠቃለያ (Interactive Concept Visualizer)</span>
+            <button class="btn btn-primary" style="padding:4px 10px; font-size:0.78rem;" onclick="playConceptSlide()">▶ ገላጭ ስላይድ አጫውት</button>
+          </div>
+          <div id="video-slide-screen" style="background:#1e293b; padding:14px; border-radius:8px; font-size:0.9rem; border-left:4px solid var(--green);">
+            💡 ከታች ያለውን ሙሉ ሰነድ በጥንቃቄ ያንብቡ፤ መጨረሻ ላይ ያለውን የምዕራፍ ኪውዝ ሳያልፉ ወደ ቀጣዩ ምዕራፍ ማለፍ አይቻልም።
+          </div>
+        </div>
+
+        <div class="doc-content" id="mod-content"></div>
+
+        <div class="gate-quiz" id="gate-quiz-box">
+          <h4 id="gate-quiz-title">🔐 የምዕራፉ ማረጋገጫ ኪውዝ (Chapter Mastery Quiz - ለማለፍ ሁሉንም ይመልሱ)</h4>
+          <div id="gate-questions-container"></div>
+          <button class="btn btn-green" onclick="submitChapterQuiz()" id="btn-verify-chapter">✅ መልሶችን አረጋግጥና ምዕራፉን እለፍ</button>
+          <p id="gate-feedback" style="margin-top:10px; font-weight:700; font-size:0.9rem;"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 2: FINAL 60-QUESTION EXAM -->
+    <div id="view-exam" class="hidden">
+      <div class="exam-header">
+        <div>
+          <h2 id="ex-main-title">የፐብሊክ ሰርቪስ ብቃት ማረጋገጫ ማጠቃለያ ፈተና (60 የተጣሩ ጥያቄዎች)</h2>
+          <p id="ex-sub-title" style="font-size:0.85rem; color:#cbd5e1;">የማለፊያ ነጥብ፡ 70% እና በላይ | 30 ምርጫ • 15 እውነት/ሐሰት • 10 አዛምድ • 5 ግለፅ (Instant ✅/❌ + ማብራሪያ + Lock)</p>
+        </div>
+        <div>
+          <span style="background:var(--accent); padding:6px 12px; border-radius:8px; font-weight:700;" id="exam-cand-label"></span>
+        </div>
+      </div>
+
+      <div class="nav-bar no-print">
+        <button class="tab-btn active" onclick="filterExamPart('all', this)">ሁሉም (60)</button>
+        <button class="tab-btn" onclick="filterExamPart('mcq', this)">ክፍል 1፡ ምርጫ (30)</button>
+        <button class="tab-btn" onclick="filterExamPart('tf', this)">ክፍል 2፡ እውነት/ሐሰት (15)</button>
+        <button class="tab-btn" onclick="filterExamPart('match', this)">ክፍል 3፡ አዛምድ (10)</button>
+        <button class="tab-btn" onclick="filterExamPart('short', this)">ክፍል 4፡ ግለፅ (5)</button>
+      </div>
+
+      <div id="exam-questions-container"></div>
+
+      <div style="background:var(--card); padding:20px; border-radius:12px; text-align:center; margin-top:20px; box-shadow:0 4px 12px rgba(0,0,0,0.08);">
+        <button class="btn btn-green" style="font-size:1.05rem; padding:14px 28px;" onclick="gradeFinalExam()">
+          🎓 ፈተናውን ጨርስና ውጤት አሳይ / Submit Final Exam
+        </button>
+      </div>
+
+      <div id="exam-result-area" class="hidden" style="margin-top:24px;"></div>
+    </div>
+
+    <!-- VIEW 3: SAVED CERTIFICATES ARCHIVE -->
+    <div id="view-certs" class="hidden">
+      <div class="reader-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+          <div>
+            <h2 style="color:var(--primary);">🏆 የተቀመጡ ሰርተፍኬቶች መዝገብ (Permanent Certificate Archive)</h2>
+            <p style="font-size:0.86rem; color:var(--muted);">70% እና በላይ ያመጡ ሰራተኞች ሰርተፍኬት እዚህ ለረጅም ጊዜ ተቀምጦ (Save ሆኖ) ይቆያል።</p>
+          </div>
+          <button class="btn btn-outline" onclick="exportCertificatesBackup()">💾 Backup አውርድ (JSON)</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>መለያ ቁጥር (ID)</th>
+                <th>የተፈታኝ ሙሉ ስም</th>
+                <th>የስራ ክፍል</th>
+                <th>ውጤት (%)</th>
+                <th>ቀን</th>
+                <th>ድርጊት</th>
+              </tr>
+            </thead>
+            <tbody id="saved-certs-tbody"></tbody>
+          </table>
+        </div>
+        <div id="selected-cert-viewer" style="margin-top:24px;"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div id="share-box" style="max-width:540px;margin:0 auto;width:100%;padding:0 12px 16px">
+<button type="button" class="btn btn-green" style="width:100%;justify-content:center" onclick="copyAppLink(this)">🔗 ሊንኩን ኮፒ አድርግ / Copy link</button>
+<input id="app-link" readonly value="https://alexgetachew1111-arch.github.io/yekawaste12/" onclick="this.select()" style="width:100%;margin-top:8px;padding:10px;border:1px solid var(--border);border-radius:12px;font-size:14px;text-align:center"></div>
+<script>
+function copyAppLink(btn){
+  var i=document.getElementById('app-link');
+  function done(){btn.textContent='✅ ሊንኩ ኮፒ ሆኗል / Copied';}
+  function old(){i.select();if(document.execCommand('copy'))done();}
+  if(navigator.clipboard){navigator.clipboard.writeText(i.value).then(done,old);}else{old();}
+}
+</script>
+<footer>
+  <p>የየካ ክፍለ ከተማ ፅዳት አስተዳደር ጽ/ቤት • Yeka Sub-City Cleansing Administration Office</p>
+  <p style="margin-top:4px;">Designed & Developed by <strong>Alex Getachew (አለልኝ ጌታቸው)</strong> • All Rights Reserved © 2026</p>
+</footer>
+
+<script>
+// ==========================================
+// 1. STATE, DEV GATE & BILINGUAL DICTIONARY
+// ==========================================
+const DEV_PIN = 'ALEX2026';
+let appEnabled = localStorage.getItem('yeka_app_enabled') !== 'false';
+let maintenanceMsg = localStorage.getItem('yeka_maintenance_msg') || 'አፑ በአበልፃጊው ለጊዜው ተዘግቷል።';
+
+let currentLang = 'am';
+let currentGoogleAccount = localStorage.getItem('yeka_google_email') || '';
+let currentCandidate = JSON.parse(localStorage.getItem('yeka_active_candidate') || 'null');
+let activeModuleIndex = 0;
+
+const LOCKED_ANSWERS = {
+  mcq: {},
+  tf: {},
+  match: {},
+  short: {}
+};
+
+const UI_TEXT = {
+  am: {
+    hdrTitle: "የየካ ክ/ከተማ ፅዳት አስተዳደር ጽ/ቤት",
+    hdrSub: "የፐብሊክ ሰርቪስ ብቃት ምዘና እና የስልጠና ፖርታል | Yeka Cleansing Competency LMS",
+    switchCand: "👤 ተፈታኝ ቀይር",
+    tabStudy: "📚 1. የንባብ ክፍል (4 ምዕራፎች)",
+    tabCerts: "🏆 3. የተቀመጡ ሰርተፍኬቶች",
+    progTitle: "የትምህርት ሂደት (Ethio-Coders Mastery Track)",
+    progSub: "4ቱንም ምዕራፎች አንብበው የምዕራፍ ኪውዞችን ሲያልፉ ዋናው ፈተና ይከፈታል።"
+  },
+  en: {
+    hdrTitle: "Yeka Sub-City Cleansing Administration Office",
+    hdrSub: "Public Service Competency Assessment & Training Portal",
+    switchCand: "👤 Switch Candidate",
+    tabStudy: "📚 1. Study Modules (4 Chapters)",
+    tabCerts: "🏆 3. Saved Certificates",
+    progTitle: "Mastery Learning Progress (Ethio-Coders Style)",
+    progSub: "Complete all 4 chapters and pass each chapter quiz to unlock the 60-question final exam."
+  }
+};
+
+function applyAppPowerState() {
+  const maint = document.getElementById('maintenance-screen');
+  const auth = document.getElementById('auth-section');
+  const lms = document.getElementById('lms-app');
+  const badge = document.getElementById('dev-status-badge');
+  const gateBtn = document.getElementById('dev-gate-btn');
+
+  document.getElementById('maintenance-msg-display').textContent = maintenanceMsg;
+  document.getElementById('dev-msg-input').value = maintenanceMsg;
+
+  if (!appEnabled) {
+    maint.classList.remove('hidden');
+    auth.classList.add('hidden');
+    lms.classList.add('hidden');
+    badge.className = 'dev-status-pill off';
+    badge.textContent = '● አፑ ተዘግቷል (OFF)';
+    gateBtn.textContent = '🔑 Dev Gate (OFF)';
+  } else {
+    maint.classList.add('hidden');
+    badge.className = 'dev-status-pill on';
+    badge.textContent = '● አፑ ክፍት ነው (ON)';
+    gateBtn.textContent = '🔑 Dev Gate (ON)';
+    if (currentGoogleAccount && currentCandidate) {
+      auth.classList.add('hidden');
+      lms.classList.remove('hidden');
+    } else {
+      auth.classList.remove('hidden');
+      lms.classList.add('hidden');
+    }
+  }
+}
+
+function openDevModal() {
+  document.getElementById('dev-modal-feedback').textContent = '';
+  document.getElementById('dev-pin-input').value = '';
+  document.getElementById('dev-modal-backdrop').classList.remove('hidden');
+}
+
+function closeDevModal() {
+  document.getElementById('dev-modal-backdrop').classList.add('hidden');
+}
+
+function setAppPower(turnOn) {
+  const pin = document.getElementById('dev-pin-input').value.trim();
+  const fb = document.getElementById('dev-modal-feedback');
+  if (pin !== DEV_PIN) {
+    fb.style.color = '#dc2626';
+    fb.textContent = '❌ የተሳሳተ PIN ኮድ! (ነባሪ፡ ALEX2026)';
+    return;
+  }
+  const msg = document.getElementById('dev-msg-input').value.trim() || 'አፑ በአበልፃጊው ለጊዜው ተዘግቷል።';
+  maintenanceMsg = msg;
+  appEnabled = turnOn;
+  localStorage.setItem('yeka_app_enabled', String(turnOn));
+  localStorage.setItem('yeka_maintenance_msg', maintenanceMsg);
+  applyAppPowerState();
+  fb.style.color = '#15803d';
+  fb.textContent = turnOn ? '✅ አፑ ተከፍቷል (ON)!' : '🔒 አፑ ተዘግቷል (OFF)!';
+  setTimeout(closeDevModal, 700);
+}
+
+// ==========================================
+// 2. COMPLETE UNABRIDGED 4 CHAPTERS DATA
+// ==========================================
+const MODULES = [
+  {
+    id: 1,
+    icon: "🤝",
+    badgeAm: "ምዕራፍ 1 / Chapter 1",
+    titleAm: "የአገልግሎት አሰጣጥና የተገልጋይ አያያዝ (Service Delivery & Customer Handling)",
+    titleEn: "Module 1: Service Delivery and Customer Handling (2016 E.C. Manual)",
+    slides: [
+      "📌 አገልግሎት 4 መሰረታዊ ባህሪያት አሉት፡ የማይጨበጥ (Intangible)፣ የማይለያይ (Inseparable)፣ ተለዋዋጭ (Variable) እና ለብልሽት ተጋላጭ (Perishable)።",
+      "📌 የመንግስት አገልግሎት ልዩ ባህሪያት፡ ከታክስ ፋይናንስ የሚደረግ፣ ለትርፍ ያልቆመ፣ ብቸኛ አቅራቢነት (Monopoly) እና የህዝብ ተጠያቂነት ያለበት ነው።",
+      "📌 የቅሬታ አቀራረብ ባህሪያት 3 ናቸው፡ ዝምተኞች (Passive)፣ በአግባቡ አቅራቢዎች (Voicers) እና ተናጋሪዎች (Activists)።"
+    ],
+    content: `<h3>1. መግቢያና የስልጠናው ዓላማ</h3>
+የከተማ አስተዳደሩ ከተማዋን ሁለንተናዊ የለውጥ እንቅስቃሴ ውስጥ በማስገባት ዜጎቿ የዚህ ለውጥ ተጠቃሚ እንዲሆኑ ለማድረግ ዘርፈ ብዙ ተግባራትን በማከናወን ላይ ይገኛል። ዋና ዓላማው በከተማ አስተዳደሩ የሚገኙ አገልግሎት ሰጪ ተቋማት ለህብረተሰቡ የሚያቀርቡትን አገልግሎት ውጤታማ በሆነ አሰራር በመምራት እና ቀልጣፋና ውጤታማ አገልግሎት በመስጠት የዜጎችን እርካታ ማረጋገጥ ነው።
+
+<h3>2. የአገልግሎትና የአገልግሎት አሰጣጥ ምንነት</h3>
+• <strong>አገልግሎት፡</strong> የተገልጋዮችን ወይም የህዝብን ፍላጎት ለማርካት በመንግስት ወይም መንግስታዊ ባልሆነ ተቋም የሚደረግ ማንኛውም ዓላማ ያለው እንቅስቃሴ ነው።
+• <strong>አገልግሎት አሰጣጥ፡</strong> የተጠቃሚውን የተለያዩ የአገልግሎት ጥያቄዎች ለማርካት ዓላማ ያለው ተግባር፣ ኢኮኖሚያዊ በሆነ መንገድ ቅልጥፍና እና ትህትና በተሞላበት መንገድ የሚከናወን ስርዓት ያለው እንቅስቃሴ ነው።
+
+<h3>3. የአገልግሎት መሰረታዊ ባህሪያት</h3>
+1) <strong>የማይጨበጥና የማይታይ (Intangible)</strong> 2) <strong>የማይለያይ (Inseparable)</strong> 3) <strong>ተለዋዋጭ (Variable)</strong> 4) <strong>ለብልሽት ተጋላጭ (Perishable)</strong> 5) <strong>የደንበኛ ተሳትፎ (Customer Participation)</strong>።
+
+<h3>4. የቅሬታ አቀራረብ ባህሪያትና ሰባቱ የአገልግሎት መርሆዎች</h3>
+• <strong>3 ዓይነት ደንበኞች፦</strong> ዝምተኞች (Passive)፣ በአግባቡ አቅራቢዎች (Voicers)፣ ተናጋሪዎች (Activists)።
+• <strong>7ቱ መርሆዎች፦</strong> ህዝብን ማዕከል ማድረግ፣ ግልፅነት፣ ተጠያቂነት፣ ምላሽ ሰጪነት፣ ፍትሃዊነት፣ ቅሬታን መፍታት፣ የማያቋርጥ ማሻሻል።`,
+    quiz: [
+      { q: "በመንግስት የሚቀርቡ አገልግሎቶች ላይ የመልካም አስተዳደር ችግሮች በብዛት የሚነሱት ከየትኛው ልዩ ባህሪያቸው የተነሳ ነው?", opts: ["ለትርፍ የተቋቋሙ በመሆናቸው", "በመንግስት ብቻ የሚሰጡና ተወዳዳሪ የሌለባቸው በመሆኑ", "በቀጥታ በተገልጋዩ የኪስ ገንዘብ ስለሚከፈሉ", "ቁሳዊ ሸቀጥ ስለሆኑ"], ans: 1 },
+      { q: "አንድ ተቆጪ ተገልጋይ ሲመጣ አገልግሎት ሰጪው ሊጠቀምበት የሚገባው ትክክለኛ አቀራረብ የቱ ነው?", opts: ["«ምንም የሚያናድድ ነገር የለም» ማለት", "«እንደማየው ከሆነ ተናደዋል፣ ችግሩን ሊያስረዱኝ ይችላሉ?» ማለት", "«ይህ እኔን አይመለከተኝም» ማለት", "ችግሩን መሸፋፈን"], ans: 1 },
+      { q: "በቅሬታ አቀራረብ ባህሪያቸው 'በየደረሱበት ቅሬታ የሚያሰሙ' ደንበኞች በምን ስም ይጠራሉ?", opts: ["ዝምተኞች (Passive)", "Voicers", "ተናጋሪዎች (Activists)", "የውስጥ ደንበኞች"], ans: 2 }
+    ]
+  },
+  {
+    id: 2,
+    icon: "⚖️",
+    badgeAm: "ምዕራፍ 2 / Chapter 2",
+    titleAm: "ሥነ-ምግባር እና የሙያዊ ሥነ-ምግባር (Ethics & Professional Ethics)",
+    titleEn: "Module 2: Ethics and Professional Ethics (2015 E.C. Manual)",
+    slides: [
+      "📌 ሥነ-ምግባር 'ሠነየ' እና 'ገብረ' ከሚሉ የግእዝ ግሦች የተገኘ ሲሆን በግሪክ 'Ethos' ይባላል።",
+      "📌 4ቱ የሥነ-ምግባር ቅርንጫፎች፡ ሜታኢቲክስ፣ መደበኛ ሥነ-ምግባር፣ ገላጭ ሥነ-ምግባር እና ተግባራዊ ሥነ-ምግባር።",
+      "📌 13ቱ የመንግስት ሰራተኞች የሥነ-ምግባር መርሆዎች ህግን ማክበር፣ ተጠያቂነትና ግልጽነትን ያካትታሉ።"
+    ],
+    content: `<h3>1. የሥነ-ምግባር ምንነትና ፍልስፍና</h3>
+• የቃሉ አመጣጥ፡ “ሠነየ” (ያማረ/መልካም) እና “ገብረ” (ሥራ/ድርጊት)።
+• 4ቱ ዓይነቶች፡ ሜታኢቲክስ (Meta Ethics)፣ መደበኛ ሥነ-ምግባር (Virtue, Deontology, Teleological)፣ ገላጭ ሥነ-ምግባር፣ ተግባራዊ ሥነ-ምግባር።
+• ህገወጥ ትእዛዝን ህገወጥ መሆኑን በማሳወቅ አለመፈጸም የህግ አክባሪነት መርህ ነው።`,
+    quiz: [
+      { q: "በመደበኛ ሥነ-ምግባር ስር 'በድርጊቱ ላይ ሳይሆን ድርጊቱን በሚያከናውነው ሰው የባህሪ ቀረጻ ላይ ትኩረት የሚያደርገው' የትኛው ነው?", opts: ["ዲኦንቶሎጂ", "የበጎነት ፅንሰ-ሀሳብ (Virtue Ethics)", "ቴሌኦሎጂካል", "ሜታኢቲክስ"], ans: 1 },
+      { q: "ስለ 'ህጋዊ በሆነ ስልጣን መገልገል' መርህ ትክክል የሆነው ትንታኔ የቱ ነው?", opts: ["ከገደብ በላይ መጠቀም ብቻ ነው ስህተት", "ከተሰጠ ደረጃ በላይ መጠቀም ብቻ ሳይሆን በተገቢው ደረጃ አለመጠቀምም ስህተት ነው", "ጭፍን ታዛዥነት ነው", "ከለቀቁ በኋላ ምስጢር አይጠበቅም"], ans: 1 },
+      { q: "የፌዴራል የሥነ-ምግባርና ፀረ-ሙስና ኮሚሽን እንደገና የተደራጀበት አዋጅ ስንት ነው?", opts: ["1988/89", "1236/2013", "1064/2010", "515/1999"], ans: 1 }
+    ]
+  },
+  {
+    id: 3,
+    icon: "🧠",
+    badgeAm: "ምዕራፍ 3 / Chapter 3",
+    titleAm: "የስሜት ልህቀት (Emotional Intelligence - EI)",
+    titleEn: "Module 3: Emotional Intelligence (Hidar 2016 E.C. Manual)",
+    slides: [
+      "📌 4ቱ የልህቀት ዓይነቶች፡ IQ (የማሰብ)፣ EQ (የስሜት)፣ SQ (የማህበራዊ) እና AQ (መሰናክልን የማለፍ ልህቀት)።",
+      "📌 4ቱ የስሜት ልህቀት አካላት፡ ራስን ማወቅ፣ ራስን ማስተዳደር፣ ማህበራዊ ግንዛቤ እና ማህበራዊ ክህሎት።"
+    ],
+    content: `<h3>1. የስሜት ልህቀት ዓይነቶችና አካላት</h3>
+• IQ (የማሰብ)፣ EQ (የስሜት - ባህሪው)፣ SQ (የማህበራዊ - ግርማ ሞገሱ)፣ AQ (መሰናክልን የማለፍ)።
+• 3ቱ የርህራሄ ዓይነቶች፡ የእውቀት (ኮግኒቲቭ)፣ የስሜት፣ የይመለከተኛል ስሜት።`,
+    quiz: [
+      { q: "የአንድን ሰው የስሜት ልህቀት (EQ) 'ባህሪው' ሲወክል የማህበራዊ ልህቀቱን (SQ) የሚወክለው ምንድን ነው?", opts: ["የሒሳብ ችሎታ", "ግርማ ሞገሱ", "የትምህርት ደረጃ", "መሰናክልን መሸሽ"], ans: 1 },
+      { q: "በአስቸጋሪ ውጣ ውረድ ውስጥ ጫናን ተቋቁሞ ተስፋ ያለመቁረጥ ችሎታን የሚለካው የቱ ነው?", opts: ["IQ", "EQ", "SQ", "AQ"], ans: 3 },
+      { q: "ከሦስቱ የርህራሄ ዓይነቶች 'ሌላ ሰው ከእኛ ምን እንደሚፈልግ የማወቅ ችሎታ' የሚባለው የቱ ነው?", opts: ["ኮግኒቲቭ", "የስሜት", "የይመለከተኛል ስሜት", "ራስን መገምገም"], ans: 2 }
+    ]
+  },
+  {
+    id: 4,
+    icon: "📡",
+    badgeAm: "ምዕራፍ 4 / Chapter 4",
+    titleAm: "የተግባቦት ክህሎት (Communication Skill)",
+    titleEn: "Module 4: Organizational & Interpersonal Communication Skill",
+    slides: [
+      "📌 'ተግባቦት' ከላቲኑ 'Communis' (የጋራ) የመጣ ሲሆን ለተቋም እንደ 'የነርቭ ሥርዓት' ያገለግላል።",
+      "📌 የውጤታማ ተግባቦት 7 መርሆዎች (7 Cs) እና 5 የተግባቦት ፍሰቶች።"
+    ],
+    content: `<h3>1. የተግባቦት መርሆዎች፣ ፍሰቶችና ኢ-ነባቢት ይዘቶች</h3>
+• 7 Cs: Completeness, Conciseness, Consideration, Concreteness, Clarity, Courtesy, Correctness.
+• ኢ-ነባቢት፡ Kinesics (50%), Paralinguistics, Proxemics, Haptics, Clothing, Color, Chronemics.`,
+    quiz: [
+      { q: "በኢ-ነባቢት ተግባቦት 'በሰዎች መካከል የሚኖረውን የቦታና የርቀት ሁኔታ' የሚያጠናው የቱ ነው?", opts: ["Kinesics", "Proxemics", "Chronemics", "Haptics"], ans: 1 },
+      { q: "ከ7ቱ የውጤታማ ተግባቦት መርሆዎች 'ፈሊጣዊ ንግግሮችን አለመጠቀም' የሚመከረው በየትኛው መርህ ነው?", opts: ["Correctness", "Clarity (ግልጽነት)", "Concreteness", "Conciseness"], ans: 1 },
+      { q: "በተግባቦት ሂደት ውስጥ ግብረ መልስ (Feedback) ከሌለ ምን ይከሰታል?", opts: ["ወጪ ይቆጥባል", "መልእክቱ እንደታሰበው መረዳቱ አይረጋገጥም", "በፍጥነት ይጠናቀቃል", "ጣልቃ ገብነት ይጠፋል"], ans: 1 }
+    ]
+  }
+];
+
+// ==========================================
+// 3. 60 CLEANED QUESTIONS + EXPLANATIONS
+// ==========================================
+const RAW_MCQS = [
+  { q: "አንድ የመንግስት ተቋም አገልግሎት ፈላጊ ህዝብ በድንገት ሲጨምር ፈጣን የአቅርቦት ምላሽ መስጠት የሚቸገረው ለምንድን ነው?", opts: ["ሰራተኞቹ ክህሎት ስለሌላቸው ብቻ", "የመንግስት አገልግሎቶች በዓመታዊ በጀት የሚንቀሳቀሱና ከታክስ የሚደገፉ በመሆኑ", "አገልግሎቱ ቁሳዊ ሸቀጥ ስለሆነ", "ተገልጋዩ በቀጥታ ስለሚከፍል"], ans: 1, exp: "የመንግስት አገልግሎት በታክስና በተወሰነ ዓመታዊ በጀት የሚመራ ስለሆነ ድንገተኛ የፍላጎት መጨመርን በቅጽበት ማስተናገድ ይከብዳል።" },
+  { q: "«አገልግሎት ለብልሽት ተጋላጭ (Perishable) ነው» ሲባል የሚፈጥረው ተግዳሮት ምንድን ነው?", opts: ["በመጋዘን ውስጥ ጊዜው ያልፍበታል", "ዛሬ ጥቅም ላይ ያልዋለ አቅም ለነገ ተከማችቶ መዋል አይችልም", "በዓይን ማየት አይቻልም", "ተገልጋዩ አይሳተፍም"], ans: 1, exp: "አገልግሎት እንደ ሸቀጥ አይከማችም፤ የዛሬ ያልተጠቀሙበት የአገልግሎት አቅም በነገው ቀን ተደምሮ አይሰጥም።" },
+  { q: "'ሰብዓዊ (ፐርሰናል)' እና 'ማቴሪያል (ቁሳዊ)' አገልግሎትን የሚለየው መስፈርት የቱ ነው?", opts: ["ማቴሪያል የሚዳሰሱ ግብዓቶችን ሲመለከት ሰብዓዊው የማይዳሰሰውን (ፈገግታ፣ ክብር) ይመለከታል", "ማቴሪያል ለውስጥ ብቻ ነው", "ሰብዓዊ በገንዘብ ይገዛል", "ልዩነት የላቸውም"], ans: 0, exp: "ማቴሪያል የቁሳቁስና የመሳሪያ ድጋፍን ሲይዝ ሰብዓዊ አገልግሎት ትህትናን፣ አክብሮትንና የተገልጋይ እንክብካቤን ይወክላል።" },
+  { q: "«እንዴት እንደተሰማዎት አውቃለሁ» ሲባል ሊጠነቀቁበት የሚገባው ነጥብ ምንድን ነው?", opts: ["ድምፅ መጨመር", "አነጋገሩ የስላቅ እንዳይመስል መጠንቀቅ", "ማቋረጥ", "መሸፋፈን"], ans: 1, exp: "ስሜትን የመረዳት አገላለጽ በድምፅ ቃና ወይም በአቀራረብ መሳለቅ ወይም ማሾፍ እንዳይመስል ጥንቃቄ ያስፈልጋል።" },
+  { q: "ያልረኩ ተገልጋዮች አያያዝ ላይ «ችግሩን አለመሸፋፈን» የሚለው መርህ ምን ያሳያል?", opts: ["መሸፋፈን የችግሩ አካል እንጂ መፍትሄ አይሆንም", "ስህተትን መደበቅ ጥሩ ነው", "ወደ ሌላ ቢሮ መምራት", "በዝምታ ማለፍ"], ans: 0, exp: "ስህተትን መደበቅ የተገልጋዩን ቁጣ ይጨምራል፤ ችግሩን በግልጽ መቀበልና ማረም እምነት ይመልሳል።" },
+  { q: "በአገልግሎት መርሆዎች 'ተጠያቂነት' ስንት ተዋናይ አካላትን ያካትታል?", opts: ["2", "3", "4", "5"], ans: 2, exp: "ተጠያቂነት በመርህ ደረጃ በተቋም፣ በአመራር፣ በሰራተኛና በተገልጋይ/ህዝብ መካከል ያለውን የኃላፊነት ሰንሰለት ያካትታል።" },
+  { q: "የፍትሃዊነት መርህ በአጭሩ ሲገለጽ ምን ማለት ነው?", opts: ["ለባለስልጣናት ቅድሚያ", "«ቅድሚያ የመጣ-በቅድሚያ ይስተናገዳል» ያለምንም አድልኦ", "በክፍያ መጠን", "ለሰራተኛ ብቻ"], ans: 1, exp: "ፍትሃዊ አገልግሎት ማለት በዝምድና፣ በገንዘብ ወይም በመደብ ሳይለያይ ሁሉንም በእኩልነት ማስተናገድ ነው።" },
+  { q: "ቀልጣፋና ጥራቱን የጠበቀ የህዝብ አገልግሎት የሚያስገኘው ውጤት ምንድን ነው?", opts: ["የግል ድርጅት ትርፍ መቀነስ", "በዜጎች ዘንድ የተቋማት አመኔታ መጨመር", "ታክስ መቀነስ", "ሰራተኛ መቀነስ"], ans: 1, exp: "ጥራት ያለው አገልግሎት የህዝብን እርካታና በመንግስት ተቋማት ላይ ያለውን አመኔታ ያጠናክራል።" },
+  { q: "የአገልግሎት 'የማይለያይ (Inseparable)' ባህሪ ምንን ያመለክታል?", opts: ["ከሸቀጥ ጋር ይሸጣል", "አገልግሎት ሰጭውና ተቀባዩ ፊት ለፊት ካልተገናኙ አይሸጋገርም", "አይለካም", "በቴክኖሎጂ አይሰጥም"], ans: 1, exp: "አገልግሎት የሚመረተውና የሚበላው በተመሳሳይ ጊዜ ስለሆነ ከአቅራቢው አካል ወይም ሰርዓት ነጥሎ ማሰብ አይቻልም።" },
+  { q: "የአገልግሎት 'ተለዋዋጭ (Variable)' ባህሪ የሚመነጨው ከየት ነው?", opts: ["ከሰጭዎች ልምድና ከተቀባዮች ባህሪ/ሁኔታ", "ከሕግ መለዋወጥ ብቻ", "ከቢሮ ቀለም", "ከበጀት ብቻ"], ans: 0, exp: "የሰው ኃይል ድካም፣ ልምድ፣ ጊዜና የተገልጋዩ ሁኔታ አገልግሎቱ ከጊዜ ወደ ጊዜ እንዲለያይ ያደርጋል።" },
+  { q: "የውስጥ ደንበኛ ፍላጎት ካልተሟላ የሚደርሰው ተጽዕኖ ምንድን ነው?", opts: ["ተጽዕኖ የለውም", "የውጭ ተገልጋይ እርካታ ይስተጓጎላል", "አገልግሎት አይፈልግም", "በጀት ይቆጥባል"], ans: 1, exp: "የውስጥ ሰራተኞች ግብዓትና ድጋፍ ካላገኙ ለውጭ ተገልጋይ ጥራት ያለው አገልግሎት ማድረስ አይችሉም።" },
+  { q: "በቅሬታ አቀራረብ 'ዝምተኞች (Passive)' የሚፈጥሩት ስጋት ምንድን ነው?", opts: ["ይጮሃሉ", "በዝምታ ተቋሙን ትተው ስለሚሄዱ ክፍተቱ አይታረምም", "መገናኛ ብዙሃን ይሄዳሉ", "ቅጽ ይሞላሉ"], ans: 1, exp: "ዝምተኛ ተገልጋዮች ቅሬታ ሳያሰሙ ስለሚለዩ ተቋሙ የአሰራር ጉድለቱን ሳያውቅ ይቀራል።" },
+  { q: "የተቋም 'ራዕይ' ከ 'ተልዕኮ' የሚለየው እንዴት ነው?", opts: ["ራዕይ መጪውን ጊዜ ሲያመለክት ተልዕኮ ምንና ለማን እንደሚሰራ ይገልጻል", "ራዕይ ያለፈውን ይገልጻል", "አንድ ናቸው", "ራዕይ ለሰራተኛ ብቻ ነው"], ans: 0, exp: "ራዕይ ወደፊት መድረስ የሚፈለገውን ደረጃ ሲያሳይ ተልዕኮ የዕለት ተዕለት የመኖር ዓላማን ያብራራል።" },
+  { q: "በአገልግሎት አሰጣጥ 'ህግን ማክበር' ሲባል ህገወጥ ትእዛዝ ቢሰጥ ምን ይደረግ?", opts: ["በዝምታ መፈጸም", "ህገወጥ መሆኑን አሳውቆ አለመፈጸም", "ስራ መልቀቅ", "ፈጽሞ ቅሬታ ማቅረብ"], ans: 1, exp: "የህዝብ አገልጋይ ህገወጥ ትእዛዝን በጽሁፍ/በግልጽ ህገወጥ መሆኑን በማሳወቅ ከመፈጸም መቆጠብ አለበት።" },
+  { q: "የፌዴራል የሥነ-ምግባርና ፀረ-ሙስና ኮሚሽን የተደራጀበት አዋጅ ስንት ነው?", opts: ["1988/89", "1236/2013", "1064/2010", "515/1999"], ans: 1, exp: "አዋጅ ቁጥር 1236/2013 የፌዴራል የሥነ-ምግባርና ፀረ-ሙስና ኮሚሽንን እንደገና ለማደራጀት የወጣ ነው።" },
+  { q: "በግልና በሙያዊ ሥነ-ምግባር መካከል ያለው ልዩነት ምንድን ነው?", opts: ["ልዩነት የለም", "የግል በቤተሰብ ሲዋሃድ ሙያዊ በትምህርትና በተቋም ደንብ ይደነገጋል", "የግል በህግ ነው", "ሙያዊ በፍላጎት ነው"], ans: 1, exp: "የግል ሥነ-ምግባር ከማህበራዊ አስተዳደግ ሲመነጭ የሙያዊ ሥነ-ምግባር በደንብ፣ በመመሪያና በሙያ ቃለ-መሃላ ይገደባል።" },
+  { q: "የሥነ-ምግባር አፈጻጸም በየስንት ጊዜው ይገመገማል?", opts: ["በየወሩ", "በየ6 ወሩ እና በዓመት", "በየ2 ዓመት", "በየሳምንቱ"], ans: 1, exp: "የሥነ-ምግባር ክትትልና ግምገማ በመንፈቀ ዓመት (6 ወር) እና በዓመት ይከናወናል።" },
+  { q: "'የተሟላ / ርትኡ ስብዕና' ምንን ያመለክታል?", opts: ["አለባበስን", "ውስጣዊ ሙሉነት፣ ቀጥተኛነትና ጽናትን", "ብዙ መናገርን", "ደመወዝን"], ans: 1, exp: "ርትኡ ስብዕና ማለት በውስጥም በውጭም ተመሳሳይ የሆነ ታማኝነት፣ ግልጽነትና ጽናት ነው።" },
+  { q: "የጥቅም ግጭት (Conflict of Interest) ሲያጋጥም ምን ይደረግ?", opts: ["በሚስጥር መያዝ", "ቀድሞ ማሳወቅና ማስወገድ", "ለቤተሰብ ማድላት", "ማዘግየት"], ans: 1, exp: "የግል ወይም የቤተሰብ ጥቅም ከህዝብ ውሳኔ ጋር ሲጋጭ ቀድሞ ማሳወቅና ከውሳኔው መራቅ ያስፈልጋል።" },
+  { q: "በስሜት ልህቀት የማህበራዊ ልህቀቱን (SQ) የሚወክለው ምንድን ነው?", opts: ["ሒሳብ", "ግርማ ሞገሱ", "ትምህርት", "መሸሽ"], ans: 1, exp: "SQ (Social Quotient) ሰው ከሌሎች ጋር በመግባባትና በማህበራዊ አውድ ውስጥ የሚያሳየውን ተጽዕኖና ግርማ ሞገስ ያመለክታል።" },
+  { q: "በአስቸጋሪ ሁኔታ ጫናን ተቋቁሞ ተስፋ ያለመቁረጥ ችሎታ ምን ይባላል?", opts: ["IQ", "EQ", "SQ", "AQ"], ans: 3, exp: "AQ (Adversity Quotient) ችግሮችን፣ ኪሳራዎችንና ጫናዎችን ተቋቁሞ የማለፍ አቅምን ይለካል።" },
+  { q: "ራስን ማወቅ በውስጡ የያዛቸው ሦስት ክህሎቶች የትኞቹ ናቸው?", opts: ["ስሜትን መረዳት፣ ራስን መገምገም፣ በራስ መተማመን", "ቁጣ፣ ርህራሄ፣ ፈጠራ", "ድርድር፣ አመራር፣ ግንዛቤ", "ትዕግስት፣ ቀልድ፣ መቻቻል"], ans: 0, exp: "ራስን ማወቅ የራስን ስሜት መለየት፣ ጥንካሬና ድክመትን መገምገም እና በራስ መተማመንን ያካትታል።" },
+  { q: "ከሦስቱ የርህራሄ ዓይነቶች 'ሌላው ከእኛ ምን እንደሚፈልግ ማወቅ' የቱ ነው?", opts: ["ኮግኒቲቭ", "የስሜት", "የይመለከተኛል ስሜት", "ራስን መገምገም"], ans: 2, exp: "የይመለከተኛል ስሜት (Compassionate empathy) በመረዳትና በመሰማት ብቻ ሳይሆን በተግባር ለመርዳት ማነሳሳት ነው።" },
+  { q: "የስሜት ተገዢ የሆነ ሰው በማህበራዊ ክህሎቱ የሚያጋጥመው ችግር ምንድን ነው?", opts: ["ሌሎችን መረዳትና ማረጋጋት ይቸገራል", "ድምፁ ይጎላል", "በፍጥነት ይወስናል", "ጓደኛ ያፈራል"], ans: 0, exp: "የራስን ስሜት መቆጣጠር ሲያቅት በግጭት ወቅት ሌሎችን ማዳመጥና ማረጋጋት አስቸጋሪ ይሆናል።" },
+  { q: "በተግባቦት ሂደት 'ግብረ መልስ (Feedback)' ከሌለ ምን ይሆናል?", opts: ["ወጪ ይቆጥባል", "መልእክቱ እንደታሰበው መረዳቱ አይረጋገጥም", "በፍጥነት ያልቃል", "ጣልቃ ገብነት ይጠፋል"], ans: 1, exp: "ግብረ መልስ ላኪው መልእክቱ በትክክል መድረሱንና መረዳቱን የሚያረጋግጥበት ወሳኝ ምሰሶ ነው።" },
+  { q: "በ7 Cs መሰረት 'ሙሉነት (Completeness)' የሚረጋገጠው የትኞቹን ጥያቄዎች ሲመልስ ነው?", opts: ["ማን? ምን? መቼ? የት? ለምን?", "ስንት? እንዴት?", "ምን? ለምን?", "ማን? የት?"], ans: 0, exp: "ሙሉ መልእክት ማን፣ ምን፣ መቼ፣ የት እና ለምን የሚሉትን መሰረታዊ መረጃዎች ያካትታል።" },
+  { q: "የቃል ተግባቦት ዋነኛ ጉዳት የቱ ነው?", opts: ["የወረቀት ስራ ይቀንሳል", "የህግ ተቀባይነት ማነስና ቅፅበታዊ መሆን", "ወጪ ይቀንሳል", "ማሳመን ይጨምራል"], ans: 1, exp: "የቃል ንግግር በቀላሉ ሊረሳ ወይም ሊቀየር ስለሚችል እንደ ጽሁፍ ጠንካራ የህግ ማስረጃ አይሆንም።" },
+  { q: "ከኢ-ነባቢት ተግባቦት 'የጊዜ አጠቃቀም መልእክት' የሚያጠናው የቱ ነው?", opts: ["Kinesics", "Chronemics", "Proxemics", "Haptics"], ans: 1, exp: "Chronemics ጊዜን ማክበር፣ ማዘግየት ወይም ማሳጠር የሚያስተላልፈውን ባህላዊና ተቋማዊ መልእክት ያጠናል።" },
+  { q: "የቅሬታ ማስተናገጃ ስርዓት የትኛውን የተግባቦት ፍሰት ያሻሽላል?", opts: ["ወደ ታች", "ወደ ላይ (Upward)", "የጎንዮሽ", "የውጭ"], ans: 1, exp: "የቅሬታና የአስተያየት ስርዓት ከታች ወደ ከፍተኛ አመራር (Upward) መረጃ እንዲፈስ ያግዛል።" },
+  { q: "በቃል ተግባቦት ውስጥ 'KISS' ምንን ይወክላል?", opts: ["Keep It Short and Silent", "Keep It Simple and Specific", "Knowledge Is Social Skill", "Keep Information Secret"], ans: 1, exp: "KISS (Keep It Simple and Specific) መልእክት ግልጽ፣ አጭርና በቀጥታ ወደ ጉዳዩ እንዲገባ ያደርጋል።" }
+];
+
+const RAW_TF = [
+  { q: "1. አገልግሎትን አስቀድሞ በመደርደሪያ አስቀምጦ ለነገ ማቆየት ይቻላል።", ans: false, exp: "ሐሰት — አገልግሎት ለብልሽት ተጋላጭ (Perishable) ስለሆነ ተከማችቶ ለነገ አይቀመጥም።" },
+  { q: "2. የመንግስት አገልግሎቶች በተዘዋዋሪ (በታክስ) ስለሚደገፉ ተገልጋዩ ጥራቱን በቀጥታ መቆጣጠር ይቸገራል።", ans: true, exp: "እውነት — ክፍያው በቀጥታ ከአገልግሎቱ ጋር ስለማይያያዝ ተገልጋዩ በገንዘብ ኃይል ብቻ መቆጣጠር ይቸገራል።" },
+  { q: "3. የውስጥ ደንበኛ ፍላጎት ባይሟላም የውጭ ደንበኛን ብቻ ማሟላት ውጤታማ አገልግሎት ነው።", ans: false, exp: "ሐሰት — የውስጥ ሰራተኛ ፍላጎት ሳይሟላ ዘላቂ የውጭ ተገልጋይ እርካታ ማረጋገጥ አይቻልም።" },
+  { q: "4. ያልረኩ ተገልጋዮች ሲያጋጥሙ ችግሩን መሸፋፈን መፍትሄ ነው።", ans: false, exp: "ሐሰት — መሸፋፈን ቅሬታን ያባብሳል፤ ችግሩን በግልጽ መቀበልና መፍታት ያስፈልጋል።" },
+  { q: "5. የፍትሃዊነት መርህ «ቅድሚያ የመጣ-በቅድሚያ ይስተናገዳል» ያለምንም አድልኦ መተግበር ነው።", ans: true, exp: "እውነት — ፍትሃዊነት በቅደም ተከተልና በህግ መሰረት እኩል አገልግሎት መስጠትን ያመለክታል።" },
+  { q: "6. ህግ ሁሉ ሁልጊዜ ሥነ-ምግባራዊ ስለሆነ ማንኛውም ህግ ትክክለኛ የሥነ-ምግባር መለኪያ ነው።", ans: false, exp: "ሐሰት — ህግና ሥነ-ምግባር ቢቀራረቡም ህግ ሁሉ ሁልጊዜ ከሥነ-ምግባር ጋር ሙሉ በሙሉ አይጣጣምም።" },
+  { q: "7. በአርስቶትል ፍልስፍና ሥነ-ምግባራዊ በጎነት በሁለት ጽንፎች መሃል ያለ አማካይ ነው።", ans: true, exp: "እውነት — በጎነት በትንሽነትና በብዛት (ጽንፎች) መካከል ያለ ሚዛናዊ አማካይ (Golden Mean) ነው።" },
+  { q: "8. ዲኦንቶሎጂካል ሥነ-ምግባር መዘዙ ምንም ይሁን ግዴታን በመወጣት ላይ ያተኩራል።", ans: true, exp: "እውነት — ዲኦንቶሎጂ የድርጊቱን ውጤት ሳይሆን የግዴታና የህግ ተገዢነትን ይመዝናል።" },
+  { q: "9. ታማኝነት ማለት ህገወጥ ትእዛዝንም በጭፍን መፈጸም ነው።", ans: false, exp: "ሐሰት — ታማኝነት ለህግና ለህዝብ ጥቅም እንጂ ለህገወጥ ትእዛዝ አይደለም።" },
+  { q: "10. ራስን ማወቅ እና ራስን መቆጣጠር የአንድ ሳንቲም ሁለት ገጽታዎች ናቸው።", ans: true, exp: "እውነት — ስሜትን ማወቅ ለመቆጣጠር መሰረት ስለሆነ እርስ በርስ ይደጋገፋሉ።" },
+  { q: "11. በፍርሃት ወይም በንዴት ላይ ያለ ሰው ሌሎችን በቀላሉ ያረጋጋል።", ans: false, exp: "ሐሰት — የራስ ስሜት ሲናወጥ ሌሎችን በተረጋጋ መንገድ መምራት አስቸጋሪ ይሆናል።" },
+  { q: "12. 'ተግባቦት' ከላቲኑ Communis (የጋራ) የመጣ ነው።", ans: true, exp: "እውነት — Communis ማለት የጋራ ማድረግ ወይም መረጃን ማጋራት ማለት ነው።" },
+  { q: "13. ያለ ግብረ-መልስ (Feedback) መልእክቱ እንደታሰበው መረዳቱ ሙሉ በሙሉ ይረጋገጣል።", ans: false, exp: "ሐሰት — ግብረ መልስ ከሌለ ተቀባዩ ምን እንደተረዳ ማረጋገጥ አይቻልም።" },
+  { q: "14. የዕይታ መርጃዎች የቃል ተግባቦትን ማሟያ እንጂ ምትክ መሆን የለባቸውም።", ans: true, exp: "እውነት — ምስልና ስላይድ መልእክትን ያጎላሉ እንጂ የውይይትና የማብራሪያ ቦታን አይተኩም።" },
+  { q: "15. የጎንዮሽ ተግባቦት በተመሳሳይ ደረጃ ባሉ እኩዮች መካከል የሚካሄድ ነው።", ans: true, exp: "እውነት — Horizontal communication በተመሳሳይ እርከን ያሉ ክፍሎችና ሰራተኞች መካከል ይካሄዳል።" }
+];
+
+const RAW_MATCHING = [
+  { left: "1. ሜታኢቲክስ (Meta Ethics)", options: ["የሞራል ቃላትን መነሻና ትርጉም የሚተነትን", "የድርጊት መዘዝን የሚያጠና", "የህክምና ግዴታ የሚወስን", "ባህልን የሚገልጽ"], ans: 0, exp: "ሜታኢቲክስ 'ጥሩ' ወይም 'መጥፎ' የሚሉ ቃላትን መሰረትና ትርጉም ይመረምራል።" },
+  { left: "2. ዲኦንቶሎጂ (Deontology)", options: ["በባህሪ ቀረጻ ላይ የሚያተኩር", "መዘዙ ምንም ይሁን ግዴታን መወጣት ላይ የሚያተኩር", "ውጤትን ብቻ የሚለካ", "ቋንቋን የሚያጠና"], ans: 1, exp: "ዲኦንቶሎጂ የግዴታና የሕግ ሥነ-ምግባር መርህ ነው።" },
+  { left: "3. ፕሮክሲሚክስ (Proxemics)", options: ["የድምፅ ቃና", "የጊዜ አጠቃቀም", "በተግባቦት ወቅት የሚኖር የቦታና ርቀት ሁኔታ", "የሰውነት ንክኪ"], ans: 2, exp: "Proxemics በሰዎች መካከል ያለውን የቦታ ርቀት (የግል፣ ማህበራዊ፣ ህዝባዊ) ያጠናል።" },
+  { left: "4. ክሮኔሚክስ (Chronemics)", options: ["የፊት ገጽታ", "የጊዜ አጠቃቀምን እንደ ኢ-ነባቢት ተግባቦት መጠቀም", "ቀለም", "ንግግር"], ans: 1, exp: "Chronemics ጊዜን ማክበር ወይም ማዘግየት የሚያስተላልፈውን መልእክት ያጠናል።" },
+  { left: "5. Voicers", options: ["ዝምተኞች", "ተናጋሪዎች", "ቅሬታን በተገቢው መንገድ የሚያቀርቡ", "የውስጥ ሰራተኞች"], ans: 2, exp: "Voicers ቅሬታቸውን በአግባቡና በቀጥታ ለሚመለከተው አካል የሚያቀርቡ ተገልጋዮች ናቸው።" },
+  { left: "6. Adversity Quotient (AQ)", options: ["ሒሳብ", "ኔትወርክ", "ጫናን ተቋቁሞ ተስፋ ያለመቁረጥ ችሎታ", "ፍጥነት"], ans: 2, exp: "AQ በአስቸጋሪ ሁኔታዎች ውስጥ ጽናትንና የመቋቋም አቅምን ይለካል።" },
+  { left: "7. የጎንዮሽ ተግባቦት", options: ["ወደ ታች", "ወደ ላይ", "በተመሳሳይ ተዋረድ ባሉ እኩዮች መካከል", "ውጭ ግንኙነት"], ans: 2, exp: "የጎንዮሽ ተግባቦት በእኩል ደረጃ ያሉ ባለሙያዎችን ወይም ቡድኖችን ያገናኛል።" },
+  { left: "8. Perishable", options: ["አስቀድሞ አከማችቶ ለነገ ማቆየት አለመቻል", "አለመታየት", "ተሳትፎ ማጣት", "ባህሪ መለያየት"], ans: 0, exp: "Perishable የአገልግሎት ማከማቸት አለመቻል ባህሪ ነው።" },
+  { left: "9. ኢ-ነባቢት (Non-verbal)", options: ["ቃላት ብቻ", "የሰውነት እንቅስቃሴ፣ ድምፅና ርቀት", "ደብዳቤ ብቻ", "ስልክ ብቻ"], ans: 1, exp: "ኢ-ነባቢት ተግባቦት ቃላትን ሳይጠቀም በምልክት፣ በድምፅ ቃናና በአቀማመጥ ይተላለፋል።" },
+  { left: "10. Haptics", options: ["የአይን እንቅስቃሴ", "የሰውነት ንክኪ ተግባቦት", "ሰዋሰው", "ድምፅ"], ans: 1, exp: "Haptics እንደ መጨባበጥ ያሉ የንክኪ ተግባቦትን ያጠናል።" }
+];
+
+const RAW_SHORT = [
+  { q: "1. የአገልግሎት አምስቱን (5) መሰረታዊ ባህሪያት ዘርዝሩ።", keywords: ["የማይጨበጥ", "የማይለያይ", "ተለዋዋጭ", "ለብልሽት", "ተሳትፎ"], sample: "የማይጨበጥ፣ የማይለያይ፣ ተለዋዋጭ፣ ለብልሽት ተጋላጭ እና የደንበኛ ተሳትፎ የሚጠይቅ።", exp: "ማብራሪያ፡ አገልግሎት አይዳሰስም፣ ከአቅራቢው አይነጠልም፣ ይለዋወጣል፣ አይከማችም እና የተገልጋይ ተሳትፎ ይፈልጋል።" },
+  { q: "2. የግል ሥነ-ምግባር እና የሙያዊ ሥነ-ምግባር ልዩነትን ግለፁ።", keywords: ["ቤተሰብ", "ትምህርት", "ስልጠና", "ህግ", "ስም"], sample: "የግል በቤተሰብ የሚዋሃድ ሲሆን ሙያዊ በትምህርት፣ በስልጠናና በተቋም ደንብ ይደነገጋል።", exp: "ማብራሪያ፡ የግል ሥነ-ምግባር ከማህበራዊ አስተዳደግ ሲመነጭ የሙያዊ ሥነ-ምግባር በደንብና በስልጠና ይቀረጻል።" },
+  { q: "3. አራቱን የልህቀት ዓይነቶች (IQ, EQ, SQ, AQ) ስምና ምንነት ግለፁ።", keywords: ["IQ", "EQ", "SQ", "AQ", "ማሰብ", "ስሜት", "ማህበራዊ", "መሰናክል"], sample: "IQ (ማሰብ)፣ EQ (ስሜት)፣ SQ (ማህበራዊ)፣ AQ (መሰናክልን ማለፍ)።", exp: "ማብራሪያ፡ እያንዳንዱ ልህቀት የተለየ የሰው ብቃትን ይለካል — IQ አእምሮ፣ EQ ስሜት፣ SQ ማህበራዊ ግንኙነት፣ AQ ጽናት።" },
+  { q: "4. የውጤታማ ተግባቦት ሰባቱን መርሆዎች (7 Cs) ዘርዝሩ።", keywords: ["ሙሉነት", "የተመጠነ", "ግምት", "ተጨባጭ", "ግልጽነት", "ትህትና", "ትክክለኛነት"], sample: "Completeness, Conciseness, Consideration, Concreteness, Clarity, Courtesy, Correctness.", exp: "ማብራሪያ፡ ሙሉነት፣ የተመጠነ መሆን፣ የተቀባዩን ሁኔታ ማሰብ፣ ተጨባጭነት፣ ግልጽነት፣ ትህትናና ትክክለኛነት መልእክትን ውጤታማ ያደርጋሉ።" },
+  { q: "5. በተቋማት ውስጥ የሚከናወኑ አምስቱን (5) የተግባቦት ፍሰቶች ግለፁ።", keywords: ["ወደ ታች", "ወደ ላይ", "ጎንዮሽ", "ሌሎች", "ውጭ"], sample: "ወደ ታች፣ ወደ ላይ፣ የጎንዮሽ፣ ከሌሎች ጋር እና የውጭ ግንኙነት።", exp: "ማብራሪያ፡ መረጃ ከአመራር ወደ ሰራተኛ፣ ከሰራተኛ ወደ አመራር፣ በእኩዮች መካከል፣ በተለያዩ ክፍሎችና ከውጭ አካላት ጋር ይፈሳል።" }
+];
+
+// ==========================================
+// 4. AUTHENTICATION & MULTI-CANDIDATE LOGIC
+// ==========================================
+window.onload = function() {
+  if (currentGoogleAccount) {
+    document.getElementById('google-signin-step').classList.add('hidden');
+    document.getElementById('candidate-name-step').classList.remove('hidden');
+    document.getElementById('connected-email-display').textContent = currentGoogleAccount;
+  }
+  applyAppPowerState();
+  if (appEnabled && currentGoogleAccount && currentCandidate) {
+    enterLMS();
+  }
+  updateSavedCertCount();
+};
+
+function signInWithGoogle() {
+  const email = document.getElementById('google-email-input').value.trim();
+  if (!email || !email.includes('@')) {
+    alert(currentLang === 'am' ? 'እባክዎ ትክክለኛ የጎግል ኢሜይል አድራሻ ያስገቡ!' : 'Please enter a valid Google Email address!');
+    return;
+  }
+  currentGoogleAccount = email;
+  localStorage.setItem('yeka_google_email', email);
+  document.getElementById('google-signin-step').classList.add('hidden');
+  document.getElementById('candidate-name-step').classList.remove('hidden');
+  document.getElementById('connected-email-display').textContent = email;
+}
+
+function startCandidateSession() {
+  const name = document.getElementById('candidate-name-input').value.trim();
+  const dept = document.getElementById('candidate-woreda-input').value.trim() || 'የየካ ክ/ከተማ ፅዳት አስተዳደር ጽ/ቤት';
+  if (!name) {
+    alert(currentLang === 'am' ? 'እባክዎ የተፈታኙን ሙሉ ስም ያስገቡ!' : 'Please enter the candidate full name!');
+    return;
+  }
+  const candKey = 'yeka_cand_prog_' + name.toLowerCase().replace(/\s+/g, '_');
+  const existingProg = JSON.parse(localStorage.getItem(candKey) || 'null');
+
+  currentCandidate = {
+    name: name,
+    dept: dept,
+    googleEmail: currentGoogleAccount,
+    key: candKey,
+    completedChapters: existingProg ? existingProg.completedChapters : []
+  };
+  localStorage.setItem('yeka_active_candidate', JSON.stringify(currentCandidate));
+  enterLMS();
+}
+
+function openCandidateSwitcher() {
+  document.getElementById('lms-app').classList.add('hidden');
+  document.getElementById('auth-section').classList.remove('hidden');
+  document.getElementById('google-signin-step').classList.add('hidden');
+  document.getElementById('candidate-name-step').classList.remove('hidden');
+  document.getElementById('connected-email-display').textContent = currentGoogleAccount;
+  document.getElementById('candidate-name-input').value = '';
+}
+
+function enterLMS() {
+  if (!appEnabled) {
+    applyAppPowerState();
+    return;
+  }
+  document.getElementById('auth-section').classList.add('hidden');
+  document.getElementById('lms-app').classList.remove('hidden');
+  document.getElementById('switch-candidate-btn').classList.remove('hidden');
+  const badge = document.getElementById('active-user-badge');
+  badge.style.display = 'inline-block';
+  badge.innerHTML = `👤 <strong>${currentCandidate.name}</strong> (${currentGoogleAccount})`;
+  document.getElementById('exam-cand-label').textContent = `ተፈታኝ፡ ${currentCandidate.name}`;
+
+  renderSidebar();
+  loadModule(0);
+  updateProgressUI();
+  renderExamQuestions();
+  renderSavedCertificatesTable();
+}
+
+// ==========================================
+// 5. STUDY MODULES & GATEKEEPER QUIZ LOGIC
+// ==========================================
+function renderSidebar() {
+  const list = document.getElementById('chapter-list');
+  list.innerHTML = '';
+  MODULES.forEach((m, idx) => {
+    const isDone = currentCandidate.completedChapters.includes(m.id);
+    const isUnlocked = idx === 0 || currentCandidate.completedChapters.includes(MODULES[idx - 1].id);
+    const div = document.createElement('div');
+    div.className = `lesson-item ${idx === activeModuleIndex ? 'active' : ''} ${isDone ? 'done' : ''}`;
+    div.innerHTML = `<span>${isDone ? '✅' : (isUnlocked ? '📖' : '🔒')} ምዕራፍ ${m.id}: ${m.titleAm.split('(')[0]}</span>`;
+    div.onclick = () => {
+      if (!isUnlocked) {
+        alert(currentLang === 'am'
+          ? '⚠️ ይህን ምዕራፍ ለመክፈት በቅድሚያ የቀደመውን ምዕራፍ አንብበው ኪውዙን በትክክል መመለስ አለብዎት!'
+          : '⚠️ Please complete the previous chapter and pass its quiz first!');
+        return;
+      }
+      loadModule(idx);
+    };
+    list.appendChild(div);
+  });
+}
+
+let slideIdx = 0;
+function loadModule(idx) {
+  activeModuleIndex = idx;
+  slideIdx = 0;
+  const m = MODULES[idx];
+  document.getElementById('mod-icon').textContent = m.icon;
+  document.getElementById('mod-badge').textContent = m.badgeAm;
+  document.getElementById('mod-title').textContent = currentLang === 'am' ? m.titleAm : m.titleEn;
+  document.getElementById('mod-content').innerHTML = m.content;
+  document.getElementById('video-slide-screen').textContent = m.slides[0];
+
+  const qContainer = document.getElementById('gate-questions-container');
+  qContainer.innerHTML = '';
+  m.quiz.forEach((qItem, qIdx) => {
+    const qDiv = document.createElement('div');
+    qDiv.className = 'q-block';
+    qDiv.innerHTML = `<p style="font-weight:700; margin-bottom:6px;">${qIdx + 1}. ${qItem.q}</p>` +
+      qItem.opts.map((opt, oIdx) => `
+        <label class="q-opt">
+          <input type="radio" name="gate_q_${qIdx}" value="${oIdx}"> ${opt}
+        </label>
+      `).join('');
+    qContainer.appendChild(qDiv);
+  });
+
+  const isDone = currentCandidate.completedChapters.includes(m.id);
+  document.getElementById('gate-feedback').textContent = isDone ? '✅ ይህን ምዕራፍ በተሳካ ሁኔታ አጠናቀዋል!' : '';
+  renderSidebar();
+}
+
+function playConceptSlide() {
+  const m = MODULES[activeModuleIndex];
+  slideIdx = (slideIdx + 1) % m.slides.length;
+  document.getElementById('video-slide-screen').textContent = m.slides[slideIdx];
+}
+
+function submitChapterQuiz() {
+  const m = MODULES[activeModuleIndex];
+  let correctCount = 0;
+  for (let i = 0; i < m.quiz.length; i++) {
+    const selected = document.querySelector(`input[name="gate_q_${i}"]:checked`);
+    if (selected && parseInt(selected.value) === m.quiz[i].ans) correctCount++;
+  }
+  const fb = document.getElementById('gate-feedback');
+  if (correctCount === m.quiz.length) {
+    fb.style.color = '#059669';
+    fb.textContent = `🎉 በጣም ጥሩ! (${correctCount}/${m.quiz.length}) በትክክል መልሰዋል! ቀጣዩ ክፍል ተከፍቶልዎታል።`;
+    if (!currentCandidate.completedChapters.includes(m.id)) {
+      currentCandidate.completedChapters.push(m.id);
+      localStorage.setItem(currentCandidate.key, JSON.stringify({ completedChapters: currentCandidate.completedChapters }));
+      localStorage.setItem('yeka_active_candidate', JSON.stringify(currentCandidate));
+    }
+    updateProgressUI();
+    renderSidebar();
+    if (activeModuleIndex < MODULES.length - 1) {
+      setTimeout(() => loadModule(activeModuleIndex + 1), 1200);
+    }
+  } else {
+    fb.style.color = '#dc2626';
+    fb.textContent = `❌ ያገኙት ውጤት ${correctCount}/${m.quiz.length} ነው። ሁሉንም ጥያቄዎች በትክክል መመለስ አለብዎት።`;
+  }
+}
+
+function updateProgressUI() {
+  const doneCount = currentCandidate.completedChapters.length;
+  const pct = Math.round((doneCount / MODULES.length) * 100);
+  document.getElementById('prog-label').textContent = `${doneCount} / 4 ምዕራፎች ተጠናቀዋል`;
+  document.getElementById('prog-pct').textContent = `${pct}%`;
+  document.getElementById('prog-fill').style.width = `${pct}%`;
+
+  const examTab = document.getElementById('tab-exam');
+  if (doneCount === MODULES.length) {
+    examTab.classList.remove('locked');
+    examTab.innerHTML = '🔓 2. ዋና ፈተና (60 ጥያቄዎች - ክፍት ነው)';
+  } else {
+    examTab.classList.add('locked');
+    examTab.innerHTML = '🔒 2. ዋና ፈተና (60 ጥያቄዎች)';
+  }
+}
+
+function switchView(viewName) {
+  if (viewName === 'exam' && currentCandidate.completedChapters.length < MODULES.length) {
+    alert(currentLang === 'am'
+      ? '🔒 ዋናውን 60 ጥያቄ ፈተና ለመውሰድ በቅድሚያ 4ቱንም ምዕራፎች አንብበው ኪውዞችን ማለፍ አለብዎት!'
+      : '🔒 Complete all 4 chapters and pass their quizzes first!');
+    return;
+  }
+  ['study', 'exam', 'certs'].forEach(v => {
+    document.getElementById('view-' + v).classList.add('hidden');
+    document.getElementById('tab-' + v).classList.remove('active');
+  });
+  document.getElementById('view-' + viewName).classList.remove('hidden');
+  document.getElementById('tab-' + viewName).classList.add('active');
+  if (viewName === 'certs') renderSavedCertificatesTable();
+}
+
+// ==========================================
+// 6. FINAL 60-QUESTION EXAM (INSTANT ✅/❌ + EXPLANATION + LOCK)
+// ==========================================
+function lockAndGrade(type, idx, chosenVal, correctVal, containerId, feedbackId, expId, expText) {
+  if (LOCKED_ANSWERS[type][idx] !== undefined) return;
+  LOCKED_ANSWERS[type][idx] = chosenVal;
+
+  const container = document.getElementById(containerId);
+  const labels = container.querySelectorAll('.lock-opt');
+  labels.forEach(lbl => {
+    lbl.classList.add('locked');
+    const val = lbl.getAttribute('data-val');
+    if (String(val) === String(correctVal)) {
+      lbl.classList.add('correct');
+      if (!lbl.innerHTML.includes('✅')) lbl.innerHTML += ' <strong>✅</strong>';
+    } else if (String(val) === String(chosenVal) && String(chosenVal) !== String(correctVal)) {
+      lbl.classList.add('wrong');
+      if (!lbl.innerHTML.includes('❌')) lbl.innerHTML += ' <strong>❌</strong>';
+    }
+  });
+
+  const fb = document.getElementById(feedbackId);
+  if (String(chosenVal) === String(correctVal)) {
+    fb.style.color = '#15803d';
+    fb.textContent = '✅ ትክክል! (ተቆልፏል — ድጋሜ መቀየር አይቻልም)';
+  } else {
+    fb.style.color = '#b91c1c';
+    fb.textContent = '❌ ስህተት! ትክክለኛው መልስ በአረንጓዴ ተመልክቷል (ተቆልፏል)';
+  }
+
+  const expBox = document.getElementById(expId);
+  expBox.classList.remove('hidden');
+  expBox.innerHTML = `💡 <strong>ማብራሪያ፡</strong> ${expText}`;
+}
+
+function lockShortAnswer(idx, btnEl) {
+  if (LOCKED_ANSWERS.short[idx] !== undefined) return;
+  const textarea = document.getElementById(`ex_short_${idx}`);
+  const text = textarea.value.trim();
+  if (!text) {
+    alert('እባክዎ መጀመሪያ የግለፅ መልስዎን ይጻፉ!');
+    return;
+  }
+
+  const item = RAW_SHORT[idx];
+  const lower = text.toLowerCase();
+  const matchedKeywords = item.keywords.filter(kw => lower.includes(kw.toLowerCase()));
+  let score = 0;
+  if (matchedKeywords.length >= 2) score = 1;
+  else if (matchedKeywords.length === 1) score = 0.5;
+
+  LOCKED_ANSWERS.short[idx] = { text, score, matchedKeywords };
+  textarea.disabled = true;
+  btnEl.disabled = true;
+  btnEl.textContent = '🔒 ተቆልፏል';
+
+  const fb = document.getElementById(`ex_short_fb_${idx}`);
+  fb.style.color = score === 1 ? '#15803d' : (score > 0 ? '#b45309' : '#b91c1c');
+  fb.textContent = `${score === 1 ? '✅' : (score > 0 ? '⚠️' : '❌')} የግለፅ መልስ ተቆልፏል — ግምታዊ ነጥብ፡ ${score} / 1 (የተገኙ ቁልፍ ቃላት፡ ${matchedKeywords.length})`;
+
+  const modelBox = document.getElementById(`ex_short_model_${idx}`);
+  modelBox.classList.remove('hidden');
+  modelBox.innerHTML = `<strong>የሞዴል መልስ፡</strong> ${item.sample}<br><span style="color:#1e3a8a;">${item.exp}</span>`;
+}
+
+function renderExamQuestions() {
+  const container = document.getElementById('exam-questions-container');
+  container.innerHTML = '';
+
+  const mcqSection = document.createElement('div');
+  mcqSection.className = 'exam-part part-mcq';
+  mcqSection.innerHTML = `<h3 style="margin:16px 0 10px; color:var(--primary);">ክፍል 1፡ ባለብዙ ምርጫ ጥያቄዎች (30 ጥያቄዎች)</h3>`;
+  RAW_MCQS.forEach((item, idx) => {
+    const cid = `mcq_box_${idx}`;
+    const fid = `mcq_fb_${idx}`;
+    const eid = `mcq_exp_${idx}`;
+    const safeExp = item.exp.replace(/'/g, "\\'");
+    const card = document.createElement('div');
+    card.className = 'exam-card hard-badge';
+    card.innerHTML = `
+      <p style="font-weight:700; margin-bottom:8px;">${idx + 1}. ${item.q}</p>
+      <div id="${cid}">
+        ${item.opts.map((opt, oIdx) => `
+          <div class="lock-opt" data-val="${oIdx}" onclick="lockAndGrade('mcq', ${idx}, ${oIdx}, ${item.ans}, '${cid}', '${fid}', '${eid}', '${safeExp}')">
+            ${['ሀ', 'ለ', 'ሐ', 'መ'][oIdx]}. ${opt}
+          </div>
+        `).join('')}
+      </div>
+      <div id="${fid}" class="instant-feedback"></div>
+      <div id="${eid}" class="explanation-box hidden"></div>
+    `;
+    mcqSection.appendChild(card);
+  });
+  container.appendChild(mcqSection);
+
+  const tfSection = document.createElement('div');
+  tfSection.className = 'exam-part part-tf';
+  tfSection.innerHTML = `<h3 style="margin:22px 0 10px; color:var(--primary);">ክፍል 2፡ እውነት ወይም ሐሰት (15 ጥያቄዎች)</h3>`;
+  RAW_TF.forEach((item, idx) => {
+    const cid = `tf_box_${idx}`;
+    const fid = `tf_fb_${idx}`;
+    const eid = `tf_exp_${idx}`;
+    const safeExp = item.exp.replace(/'/g, "\\'");
+    const card = document.createElement('div');
+    card.className = 'exam-card hard-badge';
+    card.innerHTML = `
+      <p style="font-weight:700; margin-bottom:8px;">${item.q}</p>
+      <div id="${cid}">
+        <div class="lock-opt" data-val="true" onclick="lockAndGrade('tf', ${idx}, true, ${item.ans}, '${cid}', '${fid}', '${eid}', '${safeExp}')">እውነት (True)</div>
+        <div class="lock-opt" data-val="false" onclick="lockAndGrade('tf', ${idx}, false, ${item.ans}, '${cid}', '${fid}', '${eid}', '${safeExp}')">ሐሰት (False)</div>
+      </div>
+      <div id="${fid}" class="instant-feedback"></div>
+      <div id="${eid}" class="explanation-box hidden"></div>
+    `;
+    tfSection.appendChild(card);
+  });
+  container.appendChild(tfSection);
+
+  const matchSection = document.createElement('div');
+  matchSection.className = 'exam-part part-match';
+  matchSection.innerHTML = `<h3 style="margin:22px 0 10px; color:var(--primary);">ክፍል 3፡ አዛምድ (10 ጥያቄዎች)</h3>`;
+  RAW_MATCHING.forEach((item, idx) => {
+    const cid = `match_box_${idx}`;
+    const fid = `match_fb_${idx}`;
+    const eid = `match_exp_${idx}`;
+    const safeExp = item.exp.replace(/'/g, "\\'");
+    const card = document.createElement('div');
+    card.className = 'exam-card hard-badge';
+    card.innerHTML = `
+      <p style="font-weight:700; margin-bottom:8px;">${item.left}</p>
+      <div id="${cid}">
+        ${item.options.map((o, oIdx) => `
+          <div class="lock-opt" data-val="${oIdx}" onclick="lockAndGrade('match', ${idx}, ${oIdx}, ${item.ans}, '${cid}', '${fid}', '${eid}', '${safeExp}')">
+            ${['ሀ', 'ለ', 'ሐ', 'መ'][oIdx]}. ${o}
+          </div>
+        `).join('')}
+      </div>
+      <div id="${fid}" class="instant-feedback"></div>
+      <div id="${eid}" class="explanation-box hidden"></div>
+    `;
+    matchSection.appendChild(card);
+  });
+  container.appendChild(matchSection);
+
+  const shortSection = document.createElement('div');
+  shortSection.className = 'exam-part part-short';
+  shortSection.innerHTML = `<h3 style="margin:22px 0 10px; color:var(--primary);">ክፍል 4፡ አጭር መልስ / ግለፅ (5 ጥያቄዎች — ከተጻፈ በኋላ ይቆለፋል)</h3>`;
+  RAW_SHORT.forEach((item, idx) => {
+    const card = document.createElement('div');
+    card.className = 'exam-card hard-badge';
+    card.innerHTML = `
+      <p style="font-weight:700;">${item.q}</p>
+      <textarea id="ex_short_${idx}" class="short-input" rows="2" placeholder="መልስዎን እዚህ ይጻፉ..."></textarea>
+      <div style="margin-top:8px; display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <button class="btn btn-primary" style="padding:6px 12px; font-size:0.82rem;" onclick="lockShortAnswer(${idx}, this)">🔒 መልስ አጽድቅና ቆልፍ</button>
+        <span id="ex_short_fb_${idx}" class="instant-feedback" style="margin-top:0;"></span>
+      </div>
+      <div id="ex_short_model_${idx}" class="hidden" style="margin-top:8px; font-size:0.84rem; background:#ecfdf5; padding:8px; border-radius:6px; color:#065f46;"></div>
+    `;
+    shortSection.appendChild(card);
+  });
+  container.appendChild(shortSection);
+}
+
+function filterExamPart(part, btn) {
+  document.querySelectorAll('#view-exam .tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.exam-part').forEach(sec => {
+    if (part === 'all' || sec.classList.contains('part-' + part)) sec.classList.remove('hidden');
+    else sec.classList.add('hidden');
+  });
+}
+
+function gradeFinalExam() {
+  let mcqScore = 0;
+  RAW_MCQS.forEach((item, idx) => {
+    if (LOCKED_ANSWERS.mcq[idx] === item.ans) mcqScore++;
+  });
+
+  let tfScore = 0;
+  RAW_TF.forEach((item, idx) => {
+    if (LOCKED_ANSWERS.tf[idx] === item.ans) tfScore++;
+  });
+
+  let matchScore = 0;
+  RAW_MATCHING.forEach((item, idx) => {
+    if (LOCKED_ANSWERS.match[idx] === item.ans) matchScore++;
+  });
+
+  let shortScore = 0;
+  const shortRows = [];
+  RAW_SHORT.forEach((item, idx) => {
+    const textarea = document.getElementById(`ex_short_${idx}`);
+    let entry = LOCKED_ANSWERS.short[idx];
+    if (!entry) {
+      const txt = textarea.value.trim();
+      const lower = txt.toLowerCase();
+      const matchedKeywords = item.keywords.filter(kw => lower.includes(kw.toLowerCase()));
+      let s = 0;
+      if (matchedKeywords.length >= 2) s = 1;
+      else if (matchedKeywords.length === 1) s = 0.5;
+      entry = { text: txt || '(አልተጻፈም)', score: s, matchedKeywords };
+      LOCKED_ANSWERS.short[idx] = entry;
+      textarea.disabled = true;
+      const modelBox = document.getElementById(`ex_short_model_${idx}`);
+      modelBox.classList.remove('hidden');
+      modelBox.innerHTML = `<strong>የሞዴል መልስ፡</strong> ${item.sample}<br><span style="color:#1e3a8a;">${item.exp}</span>`;
+    }
+    shortScore += entry.score;
+    shortRows.push(`
+      <tr>
+        <td><strong>ግለፅ #${idx + 1}</strong></td>
+        <td>${entry.text || '<em>(ባዶ)</em>'}</td>
+        <td><strong>${entry.score} / 1</strong></td>
+      </tr>
+    `);
+  });
+
+  const totalPoints = mcqScore + tfScore + matchScore + shortScore;
+  const percentage = ((totalPoints / 60) * 100).toFixed(1);
+  const passed = parseFloat(percentage) >= 70.0;
+
+  const shortSummaryTable = `
+    <div style="background:#fff; border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:20px; text-align:left;">
+      <h4 style="color:var(--primary); margin-bottom:10px;">📝 የግለፅ ጥያቄዎች የውጤት ማጠቃለያ (Short Answer Summary: ${shortScore} / 5)</h4>
+      <table>
+        <thead><tr><th>ጥያቄ</th><th>የተጻፈ መልስ (ተቆልፏል)</th><th>ነጥብ</th></tr></thead>
+        <tbody>${shortRows.join('')}</tbody>
+      </table>
+    </div>
+  `;
+
+  const resArea = document.getElementById('exam-result-area');
+  resArea.classList.remove('hidden');
+
+  if (passed) {
+    const certRecord = saveCertificateRecord(currentCandidate.name, currentCandidate.dept, percentage, totalPoints);
+    resArea.innerHTML = `
+      <div style="background:#ecfdf5; border:2px solid var(--green); border-radius:12px; padding:20px; text-align:center; margin-bottom:20px;">
+        <h2 style="color:#065f46;">🎉 እንኳን ደስ አለዎት! ፈተናውን በብቃት አልፈዋል!</h2>
+        <p style="font-size:1.05rem; margin:8px 0;">
+          ጠቅላላ ውጤት፡ <strong>${totalPoints} / 60 (${percentage}%)</strong>
+          (ምርጫ: ${mcqScore}/30 | እውነት/ሐሰት: ${tfScore}/15 | አዛምድ: ${matchScore}/10 | ግለፅ: ${shortScore}/5)
+        </p>
+        <button class="btn btn-primary" style="margin-top:10px;" onclick="window.print()">🖨️ ሰርተፍኬቱን አትም / Save as PDF</button>
+      </div>
+      ${shortSummaryTable}
+      ${generateCertificateHTML(certRecord)}
+    `;
+  } else {
+    resArea.innerHTML = `
+      <div style="background:#fef2f2; border:2px solid #ef4444; border-radius:12px; padding:22px; text-align:center; margin-bottom:20px;">
+        <h2 style="color:#991b1b;">⚠️ ይቅርታ! የማለፊያ ነጥቡን (70%+) አላሟሉም</h2>
+        <p style="font-size:1.05rem; margin:10px 0;">
+          ያገኙት ውጤት፡ <strong>${totalPoints} / 60 (${percentage}%)</strong>
+          (ምርጫ: ${mcqScore}/30 | እውነት/ሐሰት: ${tfScore}/15 | አዛምድ: ${matchScore}/10 | ግለፅ: ${shortScore}/5)
+        </p>
+      </div>
+      ${shortSummaryTable}
+    `;
+  }
+  resArea.scrollIntoView({ behavior: 'smooth' });
+}
+
+// ==========================================
+// 7. CERTIFICATE GENERATOR & PERMANENT STORAGE
+// ==========================================
+function saveCertificateRecord(name, dept, pct, rawScore) {
+  const certs = JSON.parse(localStorage.getItem('yeka_saved_certificates_db') || '[]');
+  const certId = 'YCA-' + new Date().getFullYear() + '-' + Math.floor(100000 + Math.random() * 900000);
+  const dateStr = new Date().toLocaleDateString('en-GB');
+  const record = { id: certId, name, dept, pct, rawScore, date: dateStr, account: currentGoogleAccount };
+  certs.unshift(record);
+  localStorage.setItem('yeka_saved_certificates_db', JSON.stringify(certs));
+  updateSavedCertCount();
+  return record;
+}
+
+function updateSavedCertCount() {
+  const certs = JSON.parse(localStorage.getItem('yeka_saved_certificates_db') || '[]');
+  document.getElementById('saved-count').textContent = certs.length;
+}
+
+function generateCertificateHTML(rec) {
+  return `
+    <div class="cert-wrapper">
+      <div class="certificate">
+        <div class="cert-watermark">YEKA CLEANSING OFFICE</div>
+        <div class="cert-top">
+          <svg width="76" height="76" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="46" fill="#0a192f" stroke="#10b981" stroke-width="4"/>
+            <path d="M50 18 C36 34, 30 48, 50 74 C70 48, 64 34, 50 18 Z" fill="#10b981"/>
+            <path d="M50 26 L50 72 M50 42 L39 34 M50 52 L61 43" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <div class="cert-org">
+            በአዲስ አበባ ከተማ አስተዳደር<br>
+            የየካ ክፍለ ከተማ ፅዳት አስተዳደር ጽ/ቤት<br>
+            <span style="font-size:0.85rem; color:#64748b;">Yeka Sub-City Cleansing Administration Office</span>
+          </div>
+          <div style="text-align:right; font-size:0.78rem; color:#64748b;">
+            <strong>Cert ID:</strong> ${rec.id}<br>
+            <strong>Date:</strong> ${rec.date}
+          </div>
+        </div>
+
+        <div class="cert-title">የብቃት ማረጋገጫ ሰርተፍኬት</div>
+        <div class="cert-sub">CERTIFICATE OF PROFESSIONAL COMPETENCY & EXCELLENCE</div>
+
+        <p style="font-size:0.95rem; color:#475569;">ይህ የምስክር ወረቀት ለ / This Certificate is Proudly Awarded to</p>
+        <div class="cert-name">${rec.name}</div>
+        <p style="font-size:0.88rem; color:#64748b; margin-top:-10px; margin-bottom:12px;">(${rec.dept})</p>
+
+        <div class="cert-body">
+          የየካ ክፍለ ከተማ ፅዳት አስተዳደር ጽ/ቤት ያዘጋጃቸውን አራት ዋና ዋና የስልጠና ማንዋሎች ሙሉ በሙሉ አንብበው በማጠናቀቅ እና የ60 ጥያቄዎች የብቃት ምዘና ፈተና በከፍተኛ ብቃት ስላለፉ ይህ ሰርተፍኬት ተሰጥቷቸዋል።
+        </div>
+
+        <div class="cert-score-pill">
+          የተመዘገበ ውጤት / Final Score: ${rec.rawScore} / 60 (${rec.pct}%) — PASSED
+        </div>
+
+        <div class="cert-signs">
+          <div class="sign-box">
+            <div class="sign-script">Bishaw Girma</div>
+            <div class="sign-line">አቶ ቢሻው ግርማ / Ato Bishaw Girma</div>
+            <div class="sign-role">የየካ ክ/ከተማ ፅዳት አስተዳደር ጽ/ቤት ኃላፊ</div>
+          </div>
+          <div class="seal-box">
+            <span>የየካ ክ/ከተማ</span>
+            <span>ፅዳት አስተዳደር</span>
+            <span>★ ጽ/ቤት ★</span>
+            <span>OFFICIAL SEAL</span>
+          </div>
+          <div class="sign-box">
+            <div class="sign-script">Abera Mulatu</div>
+            <div class="sign-line">አቶ አበራ ሙላት / Ato Abera Mulatu</div>
+            <div class="sign-role">የፅዳት ስራዎች አስተባባሪ</div>
+          </div>
+        </div>
+
+        <div class="cert-meta">
+          <span>Verified Competency System • Yeka Sub-City Cleansing Administration</span>
+          <span>System Architect & Developer: <strong>Alex Getachew</strong></span>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderSavedCertificatesTable() {
+  const certs = JSON.parse(localStorage.getItem('yeka_saved_certificates_db') || '[]');
+  const tbody = document.getElementById('saved-certs-tbody');
+  tbody.innerHTML = '';
+  if (certs.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--muted);">እስካሁን የተመዘገበ ሰርተፍኬት የለም።</td></tr>`;
+    return;
+  }
+  certs.forEach((c, idx) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><strong>${c.id}</strong></td>
+      <td>${c.name}</td>
+      <td>${c.dept}</td>
+      <td><span style="background:#dcfce7; color:#166534; padding:3px 8px; border-radius:6px; font-weight:700;">${c.pct}% (${c.rawScore}/60)</span></td>
+      <td>${c.date}</td>
+      <td><button class="btn btn-primary" style="padding:4px 10px; font-size:0.78rem;" onclick="viewSavedCert(${idx})">👁️ እይ / Print</button></td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function viewSavedCert(idx) {
+  const certs = JSON.parse(localStorage.getItem('yeka_saved_certificates_db') || '[]');
+  const rec = certs[idx];
+  const viewer = document.getElementById('selected-cert-viewer');
+  viewer.innerHTML = `
+    <div style="text-align:right; margin-bottom:10px;" class="no-print">
+      <button class="btn btn-green" onclick="window.print()">🖨️ Print / Save PDF</button>
+    </div>
+    ${generateCertificateHTML(rec)}
+  `;
+  viewer.scrollIntoView({ behavior: 'smooth' });
+}
+
+function exportCertificatesBackup() {
+  const certs = localStorage.getItem('yeka_saved_certificates_db') || '[]';
+  const blob = new Blob([certs], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'Yeka_Cleansing_Certificates_Backup.json';
+  a.click();
+}
+
+function toggleLanguage() {
+  currentLang = currentLang === 'am' ? 'en' : 'am';
+  const t = UI_TEXT[currentLang];
+  document.getElementById('hdr-title').textContent = t.hdrTitle;
+  document.getElementById('hdr-sub').textContent = t.hdrSub;
+  document.getElementById('switch-candidate-btn').textContent = t.switchCand;
+  document.getElementById('tab-study').textContent = t.tabStudy;
+  document.getElementById('prog-title').textContent = t.progTitle;
+  document.getElementById('prog-subtitle').textContent = t.progSub;
+  if (currentCandidate) loadModule(activeModuleIndex);
+}
+</script>
+</body>
+</html>
